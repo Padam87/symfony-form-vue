@@ -4,10 +4,12 @@
     </div>
     <select v-else class="form-select" :id="form.vars.id" :name="form.vars.full_name" :required="form.vars.required" :disabled="form.vars.disabled" :multiple="form.vars.multiple" v-model="selected" v-bind="widgetAttr">
         <option v-if="placeholder != null" value="">{{ placeholder }}</option>
-        <template v-for="(choice, index) in choices" :key="index">
+        <template v-for="(choice, index) in options" :key="index">
             <optgroup v-if="choice.options" :label="choice.label">
                 <option v-for="option in choice.options" :key="option.value" :value="option.value" :disabled="option.disabled">{{ option.label }}</option>
             </optgroup>
+            <hr v-else-if="choice.separator && form.vars.separator_html">
+            <option v-else-if="choice.separator" disabled>{{ form.vars.separator }}</option>
             <option v-else :value="choice.value" :disabled="choice.disabled">{{ choice.label }}</option>
         </template>
     </select>
@@ -18,8 +20,9 @@ import formMixin from '../mixin/form.js';
 import {createModel} from "../utils.js";
 
 /**
- * Choice, like ChoiceType: a form-select (choice_widget_collapsed, groups as optgroups), or checkboxes (multiple) /
- * radio buttons when expanded (choice_widget_expanded of bootstrap_5_layout).
+ * Choice, like ChoiceType: a form-select (choice_widget_collapsed, groups as optgroups, the preferred choices first and
+ * the separator), or checkboxes (multiple) / radio buttons when expanded (choice_widget_expanded of bootstrap_5_layout,
+ * the server orders the preferred choices first).
  */
 export default {
     name: "SymfonyChoice",
@@ -47,18 +50,26 @@ export default {
                 this.model = value;
             },
         },
-        // the choices and the groups (group_by) of choices: {label, options}
-        choices() {
-            const domain = this.form.vars.choice_translation_domain;
-            const option = (choice) => ({
-                value: choice.value,
-                label: this.trans(choice.label, domain, choice.label_translation_parameters),
-                disabled: !!choice.attr?.disabled,
-            });
+        // the options of the select, like choice_widget_collapsed: the preferred choices, the separator, the choices;
+        // a choice {value, label, disabled}, a group (group_by) {label, options}, the separator {separator: true}
+        options() {
+            const vars = this.form.vars;
+            const preferred = this.convert(vars.preferred_choices);
+            let choices = this.convert(vars.choices);
 
-            return Object.values(this.form.vars.choices ?? {}).map(choice => 'choices' in choice
-                ? { label: this.trans(choice.label, domain), options: Object.values(choice.choices).map(option) }
-                : option(choice));
+            // a preferred choice is listed twice (duplicate_preferred_choices), a multiple select would select both
+            if (vars.multiple && preferred.length > 0) {
+                const values = new Set(preferred.flatMap(choice => choice.options ?? [choice]).map(choice => choice.value));
+                const remaining = (choice) => !values.has(choice.value);
+
+                choices = choices
+                    .map(choice => choice.options ? { ...choice, options: choice.options.filter(remaining) } : choice)
+                    .filter(choice => choice.options ? choice.options.length > 0 : remaining(choice));
+            }
+
+            const separator = preferred.length > 0 && choices.length > 0 && vars.separator != null ? [{ separator: true }] : [];
+
+            return [...preferred, ...separator, ...choices];
         },
         // the empty choice's label, like the placeholder option of the select ('' for an empty option without a label,
         // eg. not required choices), null without an empty option
@@ -73,6 +84,19 @@ export default {
         },
     },
     methods: {
+        // the choice views as options (translated)
+        convert(choices) {
+            const domain = this.form.vars.choice_translation_domain;
+            const option = (choice) => ({
+                value: choice.value,
+                label: this.trans(choice.label, domain, choice.label_translation_parameters),
+                disabled: !!choice.attr?.disabled,
+            });
+
+            return Object.values(choices ?? {}).map(choice => 'choices' in choice
+                ? { label: this.trans(choice.label, domain), options: Object.values(choice.choices).map(option) }
+                : option(choice));
+        },
         // the value of a multiple choice is serialized as an object when its keys are not sequential,
         // an array is kept (a new one would be emitted back as a new model value, recursively)
         normalize(value) {
@@ -86,11 +110,11 @@ export default {
                 return value == null ? [] : Object.values(value);
             }
 
-            // a required select without a placeholder has no empty option, the browser selects the first one
-            // (a missing placeholder: the null was not serialized)
+            // a required select without a placeholder has no empty option, the browser selects the first one (the first
+            // preferred choice) (a missing placeholder: the null was not serialized)
             if ((value == null || value === '') && vars.required && !vars.expanded && vars.placeholder == null) {
                 // computed values are not there yet when data() normalizes: the first choice of the first group too
-                const first = Object.values(vars.choices ?? {})[0];
+                const first = Object.values(vars.preferred_choices ?? {})[0] ?? Object.values(vars.choices ?? {})[0];
 
                 return (first && 'choices' in first ? Object.values(first.choices)[0] : first)?.value ?? value;
             }

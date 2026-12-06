@@ -184,7 +184,7 @@ rendered). The rest of a held form is not rendered on the server, the client ren
 | `SymfonyRest` | the rows not rendered yet (`form_rest`) | |
 | `SymfonyLabel`, `SymfonyHelp`, `SymfonyErrors` | `form_label`, `form_help`, `form_errors` | |
 | `SymfonyButton` | button, submit, reset | `button` |
-| `SymfonyChoice` | native select (groups as optgroups) or checkboxes / radios when expanded | `choice` |
+| `SymfonyChoice` | native select (groups as optgroups, the preferred choices first) or checkboxes / radios when expanded | `choice` |
 | `SymfonyCollection` | a table of the entries: add, remove, clone, batch edit | `collection` |
 | `SymfonyDateTime` | a `datetime-local` input, or the date and time widgets | `datetime` |
 | `SymfonyDate`, `SymfonyTime` | a `date` / `time` input (single_text), or the selects / inputs of the parts (choice, text) | `date`, `time` |
