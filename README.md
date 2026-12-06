@@ -52,16 +52,14 @@ jms_serializer:
 ```
 
 The package is plain ES modules and `.vue` single file components (no build step), the app's bundler (Webpack Encore
-with `vue-loader`, Vite) compiles them. Peer dependencies: `vue` ^3.4, `pinia` ^2.1 or ^3.
+with `vue-loader`, Vite) compiles them. Peer dependency: `vue` ^3.4.
 
 ```js
 import { createApp } from 'vue';
-import { createPinia } from 'pinia';
 import SymfonyForm from '@padam87/symfony-form-vue';
 
 const app = createApp(App);
 
-app.use(createPinia());
 app.use(SymfonyForm, {
     trans: (id, parameters, domain) => translator.trans(id, parameters, domain),
 });
@@ -139,10 +137,29 @@ slot, the ones it does not render are rendered at the end (`SymfonyRest`, like `
 </SymfonyForm>
 ```
 
-The rendered fields are tracked by the `renderedStore` (pinia):
+The rendered fields are tracked by the form: a `SymfonyForm` with a `fields` slot provides its `RenderedFields` to the
+components in it, `useRendered()` gets it (in `setup()`, `data()` or `created()`, like `inject`; keep it for later):
 
 - `markRendered(...fields)` / `unmarkRendered(...fields)`: the component renders the fields itself (like `setRendered()` in Twig)
 - `hold(form, uid)` / `release(form, uid)`: the rest waits, eg. while the layout loads its data
+
+```js
+import { useRendered } from '@padam87/symfony-form-vue';
+
+export default {
+    props: ['form'],
+    created() {
+        this.rendered = useRendered();
+        this.rendered.markRendered(this.form.children.items);
+        this.rendered.hold(this.form, this.$.uid);
+        loadVats().then(() => this.$nextTick(() => this.rendered.release(this.form, this.$.uid)));
+    },
+};
+```
+
+The rest is collected when it is created, after the fields of the slot, on the server too: server rendered forms have
+their rest (eg. the `_token`) and hydrate. Like in Twig, a field rendered after the rest is rendered by the rest (mark it
+rendered). The rest of a held form is not rendered on the server, the client renders it after the release.
 
 ### Components
 

@@ -19,17 +19,24 @@ import formMixin from '../mixin/form.js';
 import SymfonyRest from './rest.vue';
 import SymfonyRow from './row.vue';
 import SymfonyErrors from './errors.vue';
-import {renderedStore} from '../store/rendered.js';
+import {RENDERED_KEY, createRenderedFields} from '../rendered.js';
 
 /**
  * A form, like form_start, form_widget and form_end in twig: its fields are rendered by the `fields` slot (all rows
- * by default). With a fields slot (a custom layout) the rendered fields are tracked (see the rendered store), the rest
- * of them is rendered at the end.
+ * by default). With a fields slot (a custom layout) the rendered fields are tracked (the form provides its
+ * RenderedFields), the rest of them is rendered at the end.
  */
 export default {
     name: "SymfonyForm",
     components: {SymfonyRest, SymfonyRow, SymfonyErrors},
     mixins: [formMixin],
+    inject: {
+        // the rendered fields of an outer form
+        parentRendered: { from: RENDERED_KEY, default: null },
+    },
+    provide() {
+        return this.renderedFields ? { [RENDERED_KEY]: this.renderedFields } : {};
+    },
     props: {
         // render the fields not rendered by the slots at the end
         rest: {
@@ -43,9 +50,12 @@ export default {
         },
     },
     data() {
+        // without a fields slot every row is rendered, eg. the same form of several components at once
+        const tracked = !!this.$slots.fields;
+
         return {
-            // without a fields slot every row is rendered, eg. the same form of several components at once
-            tracked: !!this.$slots.fields,
+            tracked,
+            renderedFields: tracked ? createRenderedFields(this.form.vars.id, this.parentRendered) : null,
         };
     },
     computed: {
@@ -56,16 +66,6 @@ export default {
         formMethod() {
             return ['GET', 'POST'].includes(this.method) ? this.method : 'POST';
         },
-    },
-    created() {
-        if (this.tracked) {
-            renderedStore().open(this.form.vars.id);
-        }
-    },
-    beforeUnmount() {
-        if (this.tracked) {
-            renderedStore().close(this.form.vars.id);
-        }
     },
 }
 </script>

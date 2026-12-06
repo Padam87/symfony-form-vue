@@ -14,9 +14,12 @@
     "files": [
         "src"
     ],
-    "keywords": ["symfony", "form", "vue"],
+    "keywords": [
+        "symfony",
+        "form",
+        "vue"
+    ],
     "peerDependencies": {
-        "pinia": "^2.1 || ^3.0",
         "vue": "^3.4"
     }
 }

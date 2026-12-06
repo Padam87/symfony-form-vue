@@ -5,44 +5,56 @@
 <script>
 import formMixin from '../mixin/form.js';
 import SymfonyRow from "./row.vue";
-import {renderedStore} from "../store/rendered.js";
+import {RENDERED_KEY} from "../rendered.js";
 
 /**
- * The rows of the children not rendered elsewhere, like form_rest in twig (see the rendered store).
+ * The rows of the children not rendered elsewhere, like form_rest in twig (see RenderedFields).
  *
- * The rest is collected after the form layout rendered its fields (the next tick, when no layout holds the form),
- * the collected fields are claimed (marked), so another rest (eg. the one at the end of the form) does not render them.
+ * The rest is collected when it is created, after the fields rendered before it (the fields slot of the form): on the
+ * server too, so the server rendered html has the rest (eg. the _token) and the client renders the same rows. Like in
+ * twig, a field rendered after the rest is rendered by the rest already (mark it rendered).
+ *
+ * The collected fields are claimed (marked), so another rest (eg. the one at the end of the form) does not render them.
+ * While a layout holds the form the rest waits (on the server it renders nothing), it is collected after the release.
  */
 export default {
     name: "SymfonyRest",
     components: {SymfonyRow},
     mixins: [formMixin],
+    inject: {
+        renderedFields: { from: RENDERED_KEY, default: null },
+    },
     data() {
         return {
             names: [],
         }
     },
-    mounted() {
-        const store = renderedStore();
-        const formId = store.formOf(this.form.vars.id);
+    created() {
+        const fields = this.renderedFields?.of(this.form) ?? null;
 
         // not tracked: every child
-        if (formId === null) {
+        if (fields === null) {
             this.names = Object.keys(this.form.children);
 
             return;
         }
 
-        this.unwatch = this.$watch(() => store.isHeld(formId), held => {
+        if (!fields.isHeld) {
+            this.collect();
+
+            return;
+        }
+
+        this.unwatch = this.$watch(() => fields.isHeld, held => {
             if (!held) {
                 this.unwatch?.();
                 this.$nextTick(this.collect);
             }
-        }, { immediate: true });
+        });
     },
     beforeUnmount() {
         this.unwatch?.();
-        renderedStore().unmarkRendered(...this.names.map(name => this.form.children[name]));
+        this.renderedFields?.unmarkRendered(...this.names.map(name => this.form.children[name]));
     },
     methods: {
         collect() {
@@ -53,10 +65,10 @@ export default {
 
             this.collected = true;
 
-            const store = renderedStore();
+            const fields = this.renderedFields;
 
-            this.names = Object.keys(this.form.children).filter(name => !store.isRendered(this.form.children[name]));
-            store.markRendered(...this.names.map(name => this.form.children[name]));
+            this.names = Object.keys(this.form.children).filter(name => !fields.isRendered(this.form.children[name]));
+            fields.markRendered(...this.names.map(name => this.form.children[name]));
         },
     },
 }

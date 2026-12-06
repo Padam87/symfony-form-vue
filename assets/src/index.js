@@ -60,7 +60,7 @@ export {
     SymfonyButton,
 };
 
-export { renderedStore } from './store/rendered.js';
+export { RENDERED_KEY, RenderedFields, createRenderedFields, useRendered } from './rendered.js';
 export { createModel, hasFieldsModel, translate } from './utils.js';
 export { default as formMixin, resolveComponent } from './mixin/form.js';
 export { OPTIONS_KEY, resolveOptions, defaultIcons } from './options.js';
