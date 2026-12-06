@@ -10,9 +10,6 @@
 
 <script>
 import formMixin from '../mixin/form.js';
-import SymfonyDate from "./date.vue";
-import SymfonyTime from "./time.vue";
-import SymfonyErrors from "./errors.vue";
 
 /**
  * A date time: a date and a time (date_widget and time_widget single_text) sharing the serialized date time as model,
@@ -20,7 +17,6 @@ import SymfonyErrors from "./errors.vue";
  */
 export default {
     name: "SymfonyDateTime",
-    components: {SymfonyTime, SymfonyDate, SymfonyErrors},
     mixins: [formMixin],
     computed: {
         local: {

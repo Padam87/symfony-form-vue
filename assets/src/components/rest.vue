@@ -4,7 +4,6 @@
 
 <script>
 import formMixin from '../mixin/form.js';
-import SymfonyRow from "./row.vue";
 import {RENDERED_KEY} from "../rendered.js";
 
 /**
@@ -19,7 +18,6 @@ import {RENDERED_KEY} from "../rendered.js";
  */
 export default {
     name: "SymfonyRest",
-    components: {SymfonyRow},
     mixins: [formMixin],
     inject: {
         renderedFields: { from: RENDERED_KEY, default: null },

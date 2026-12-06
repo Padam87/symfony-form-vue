@@ -237,8 +237,21 @@ export default {
 };
 ```
 
-Overriding a built-in component (`components: { SymfonyChoice: MyChoice }`) replaces it where the fields are resolved by
-name (`SymfonyField`). The built-in components import their own children (eg. `SymfonyRow` its `SymfonyLabel`).
+Overriding a built-in component (`components: { SymfonyLabel: MyLabel }`) replaces it everywhere: the built-in
+components render their children by their global names (`SymfonyRow` its `SymfonyLabel`, `SymfonyFieldset` its
+`SymfonyRow`, `SymfonyChoice` its `SymfonyCheckbox` / `SymfonyRadio`, ...). An override can extend the built-in one:
+
+```js
+import { SymfonyLabel } from '@padam87/symfony-form-vue';
+
+app.use(SymfonyForm, {
+    components: {
+        SymfonyLabel: { extends: SymfonyLabel, computed: { /* ... */ } },
+    },
+});
+```
+
+The components need the plugin (`app.use()`): it registers them globally.
 
 ## Bundle configuration
 

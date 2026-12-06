@@ -12,11 +12,9 @@
 <script>
 import formMixin from '../mixin/form.js';
 import checkMixin from '../mixin/check.js';
-import SymfonyLabel from "./label.vue";
 
 export default {
     name: "SymfonyRadio",
-    components: {SymfonyLabel},
     mixins: [formMixin, checkMixin],
 }
 </script>

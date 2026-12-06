@@ -15,8 +15,6 @@
 
 <script>
 import formMixin from '../mixin/form.js';
-import SymfonyCheckbox from "./checkbox.vue";
-import SymfonyRadio from "./radio.vue";
 import {createModel} from "../utils.js";
 
 /**
@@ -26,7 +24,6 @@ import {createModel} from "../utils.js";
 export default {
     name: "SymfonyChoice",
     mixins: [formMixin],
-    components: {SymfonyCheckbox, SymfonyRadio},
     data() {
         return {
             model: this.normalize(this.modelValue ?? createModel(this.form)),

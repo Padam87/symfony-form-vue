@@ -16,9 +16,6 @@
 
 <script>
 import formMixin from '../mixin/form.js';
-import SymfonyRest from './rest.vue';
-import SymfonyRow from './row.vue';
-import SymfonyErrors from './errors.vue';
 import {RENDERED_KEY, createRenderedFields} from '../rendered.js';
 
 /**
@@ -28,7 +25,6 @@ import {RENDERED_KEY, createRenderedFields} from '../rendered.js';
  */
 export default {
     name: "SymfonyForm",
-    components: {SymfonyRest, SymfonyRow, SymfonyErrors},
     mixins: [formMixin],
     inject: {
         // the rendered fields of an outer form

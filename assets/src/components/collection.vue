@@ -47,9 +47,6 @@
 <script>
 import formMixin from '../mixin/form.js';
 import {createModel, escapeRegExp} from "../utils.js";
-import SymfonyField from "./field.vue";
-import SymfonyLabel from "./label.vue";
-import SymfonyErrors from "./errors.vue";
 
 /**
  * The widget of a collection (CollectionType) as a table: a row of each entry, a column of each field of the entries
@@ -63,7 +60,6 @@ import SymfonyErrors from "./errors.vue";
  */
 export default {
     name: "SymfonyCollection",
-    components: {SymfonyErrors, SymfonyLabel, SymfonyField},
     mixins: [formMixin],
     data() {
         return {

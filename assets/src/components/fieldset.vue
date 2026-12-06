@@ -7,7 +7,6 @@
 <script>
 import formMixin from '../mixin/form.js';
 import {createModel} from "../utils.js";
-import SymfonyRow from "./row.vue";
 
 /**
  * The widget of a compound field (a form of fields), like form_widget_compound in twig: the rows of its children.
@@ -15,7 +14,6 @@ import SymfonyRow from "./row.vue";
  */
 export default {
     name: "SymfonyFieldset",
-    components: {SymfonyRow},
     mixins: [formMixin],
     data() {
         return {
