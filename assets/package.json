@@ -1,0 +1,22 @@
+{
+    "name": "@padam87/symfony-form-vue",
+    "version": "0.1.0",
+    "description": "Vue 3 components rendering Symfony forms serialized by padam87/symfony-form-vue (the bundle).",
+    "license": "MIT",
+    "author": "Adam Prager",
+    "type": "module",
+    "main": "src/index.js",
+    "module": "src/index.js",
+    "exports": {
+        ".": "./src/index.js",
+        "./*": "./src/*"
+    },
+    "files": [
+        "src"
+    ],
+    "keywords": ["symfony", "form", "vue"],
+    "peerDependencies": {
+        "pinia": "^2.1 || ^3.0",
+        "vue": "^3.4"
+    }
+}
