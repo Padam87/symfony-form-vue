@@ -1,5 +1,7 @@
 # Symfony Form Vue
 
+[![CI](https://github.com/Padam87/symfony-form-vue/actions/workflows/ci.yml/badge.svg)](https://github.com/Padam87/symfony-form-vue/actions/workflows/ci.yml)
+
 Render Symfony forms with Vue 3: the bundle serializes the form views to JSON, the Vue components render them like the
 Twig form theme does (rows, labels, widgets, helps, errors).
 
@@ -402,5 +404,10 @@ them): exclude them (`excluded_types`), or extract their texts otherwise. Not ne
 
 ```bash
 composer install
-vendor/bin/phpunit
+composer test       # PHPUnit
+composer phpstan    # PHPStan (level 6)
+composer rector     # Rector, dry run (composer rector-fix applies it)
 ```
+
+CI (GitHub Actions) runs PHPUnit on PHP 8.4 and 8.5 with the lowest and the highest dependencies and Symfony 7.4,
+PHPStan and Rector.
