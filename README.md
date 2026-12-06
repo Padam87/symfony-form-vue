@@ -276,6 +276,12 @@ const options = computed(() => props.form.vars.choices.map(choice => ({
 The built-in components use the mixin (their computed properties and methods can be overridden with `extends`), both
 share the same helpers (`containerAttrOf`, `widgetAttrOf`).
 
+### TypeScript
+
+The package has type definitions (`index.d.ts`): the serialized form view (`FormView`, `FormVars`, `Translatable`,
+`ChoiceView`), the models (`DateModel`, `TimeModel`, `DateTimeModel`), the plugin options, `RenderedFields` and the
+functions. `useSymfonyField<string>()` types the model.
+
 Overriding a built-in component (`components: { SymfonyLabel: MyLabel }`) replaces it everywhere: the built-in
 components render their children by their global names (`SymfonyRow` its `SymfonyLabel`, `SymfonyFieldset` its
 `SymfonyRow`, `SymfonyChoice` its `SymfonyCheckbox` / `SymfonyRadio`, ...). An override can extend the built-in one:
