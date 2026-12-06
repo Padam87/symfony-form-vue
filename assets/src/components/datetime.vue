@@ -1,31 +1,32 @@
 <template>
-    <div v-if="form.children.date && form.children.time" :id="form.vars.id" v-bind="containerAttr">
-        <SymfonyDate :form="form.children.date" v-model="model" />
-        <SymfonyErrors :form="form.children.date" />
-        <SymfonyTime :form="form.children.time" v-model="model" />
-        <SymfonyErrors :form="form.children.time" />
+    <input v-if="!form.vars.compound" :type="form.vars.type ?? 'text'" :id="form.vars.id" :name="form.vars.full_name" :required="form.vars.required" :disabled="form.vars.disabled" class="form-control" v-model="model" v-bind="widgetAttr">
+    <div v-else :id="form.vars.id" v-bind="partsAttr">
+        <template v-for="name in ['date', 'time']" :key="name">
+            <component :is="getComponent(form.children[name])" :form="form.children[name]" :model-value="model?.[name] ?? null" @update:model-value="(value) => setPart(name, value)" datetime />
+            <SymfonyErrors :form="form.children[name]" />
+        </template>
     </div>
-    <input v-else type="datetime-local" :id="form.vars.id" :name="form.vars.full_name" :required="form.vars.required" :disabled="form.vars.disabled" class="form-control" v-model="local" v-bind="widgetAttr">
 </template>
 
 <script>
 import formMixin from '../mixin/form.js';
+import {partsAttr} from "../utils.js";
 
 /**
- * A date time: a date and a time (date_widget and time_widget single_text) sharing the serialized date time as model,
- * or a single datetime-local input (widget single_text).
+ * A date time, like datetime_widget of bootstrap_5_layout: a datetime-local input (single_text, the model is the view
+ * value, eg. 2024-01-31T13:45), or its date and time widgets (the model is {date, time}).
  */
 export default {
     name: "SymfonyDateTime",
     mixins: [formMixin],
     computed: {
-        local: {
-            get() {
-                return this.model == null ? null : this.model.slice(0, 16);
-            },
-            set(value) {
-                this.model = value ? value + ':00' : null;
-            },
+        partsAttr() {
+            return partsAttr(this.containerAttr, this.form.vars);
+        },
+    },
+    methods: {
+        setPart(name, value) {
+            this.model = { ...(this.model ?? {}), [name]: value };
         },
     },
 }

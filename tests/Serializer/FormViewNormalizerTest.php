@@ -32,7 +32,7 @@ class FormViewNormalizerTest extends TestCase
             ->add('name', TextType::class)
             ->add('tags', CollectionType::class, ['entry_type' => TextType::class, 'allow_add' => true])
             ->add('kind', ChoiceType::class, ['choices' => ['Group' => ['x' => 'x'], 'y' => 'y'], 'expanded' => true])
-            ->add('at', DateTimeType::class, ['input' => 'datetime_immutable', 'model_timezone' => 'UTC', 'view_timezone' => 'UTC'])
+            ->add('at', DateTimeType::class, ['input' => 'datetime_immutable', 'widget' => 'single_text', 'model_timezone' => 'UTC', 'view_timezone' => 'UTC'])
             ->getForm();
         $form->get('name')->addError(new FormError('Too short'));
 

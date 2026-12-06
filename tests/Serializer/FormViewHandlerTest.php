@@ -103,7 +103,7 @@ class FormViewHandlerTest extends TestCase
             ->add('name', TextType::class)
             ->add('tags', CollectionType::class, ['entry_type' => TextType::class])
             ->add('kinds', ChoiceType::class, ['choices' => ['x' => 'x', 'y' => 'y'], 'multiple' => true, 'expanded' => true])
-            ->add('at', DateTimeType::class, ['input' => 'datetime'])
+            ->add('at', DateTimeType::class, ['input' => 'datetime', 'date_widget' => 'single_text', 'time_widget' => 'single_text'])
             ->add('agree', CheckboxType::class, ['mapped' => false, 'data' => true])
             ->getForm();
     }
@@ -118,12 +118,13 @@ class FormViewHandlerTest extends TestCase
         $this->assertArrayNotHasKey('data', $data['children']['tags']['vars']);
         $this->assertArrayNotHasKey('value', $data['children']['tags']['vars']);
 
-        // fields, expanded choices and date times keep them
+        // fields and expanded choices keep them
         $this->assertSame('Bob', $data['children']['name']['vars']['value']);
         $this->assertSame('a', $data['children']['tags']['children'][0]['vars']['data']);
         $this->assertSame(['x'], $data['children']['kinds']['vars']['value']);
-        $this->assertArrayHasKey('data', $data['children']['at']['vars']);
-        $this->assertArrayHasKey('value', $data['children']['at']['vars']);
+        // date times too: the model is built from the date and the time
+        $this->assertArrayNotHasKey('data', $data['children']['at']['vars']);
+        $this->assertSame('2026-01-02', $data['children']['at']['children']['date']['vars']['value']);
     }
 
     public function testCompoundDataOfEmptyAndCustomForms(): void

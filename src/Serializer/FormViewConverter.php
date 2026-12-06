@@ -20,9 +20,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  * - errors: {errors: [messages]}, the field's own errors only
  * - data: the data and value of compound forms with children (the root form, embedded forms, collections) are not
  *   converted: they are the whole data (eg. an entity graph), a big payload that may expose fields that are not in the
- *   form; the model is built from the children. Choices (the value of an expanded choice), date times (the model of
- *   their date and time children), forms with a vue_component (a custom component may read them) and forms with the
- *   vue_data option keep them.
+ *   form; the model is built from the children. Choices (the value of an expanded choice), forms with a vue_component
+ *   (a custom component may read them) and forms with the vue_data option keep them.
  * - without data (the vue_data: false option of a form, for the form and its children, or the form_data: false
  *   attribute of the serialization context, for every form) no data and value is converted, eg. when the model of the
  *   form is already in the app (a store). The value of checkboxes and radios is kept: it is the submitted value.
@@ -229,7 +228,6 @@ class FormViewConverter
         return ($view->vars['compound'] ?? false)
             && \count($view->children) > 0
             && !\in_array('choice', $prefixes, true)
-            && !\in_array('datetime', $prefixes, true)
             && empty($view->vars['vue_component']);
     }
 }

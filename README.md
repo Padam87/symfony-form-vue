@@ -128,7 +128,9 @@ export default {
 ### The model
 
 `createModel(form)` builds the model of a form: an object of its fields, the value of a choice, the (serialized) data of
-the other fields. Every component takes and emits its part of the model (`v-model`), so the model of `SymfonyForm` is the
+the other fields. Dates and times have their view value, the format they are submitted in: `2024-01-31`, `13:45`,
+`2024-01-31T13:45` (single_text), `{year, month, day}`, `{hour, minute}`, `{date, time}` (the choice and text widgets).
+The form converts them (`view_timezone`, `input`), the browser does not. Every component takes and emits its part of the model (`v-model`), so the model of `SymfonyForm` is the
 data of the whole form, it can be posted as json (`$form->submit($request->toArray())`). The inputs carry their names too,
 the form can be posted as form data as well.
 
@@ -184,8 +186,8 @@ rendered). The rest of a held form is not rendered on the server, the client ren
 | `SymfonyButton` | button, submit, reset | `button` |
 | `SymfonyChoice` | native select (groups as optgroups) or checkboxes / radios when expanded | `choice` |
 | `SymfonyCollection` | a table of the entries: add, remove, clone, batch edit | `collection` |
-| `SymfonyDateTime` | date + time inputs, or a `datetime-local` input | `datetime` |
-| `SymfonyDate`, `SymfonyTime` | `date` / `time` input (single_text widget) | `date`, `time` |
+| `SymfonyDateTime` | a `datetime-local` input, or the date and time widgets | `datetime` |
+| `SymfonyDate`, `SymfonyTime` | a `date` / `time` input (single_text), or the selects / inputs of the parts (choice, text) | `date`, `time` |
 | `SymfonyRadio`, `SymfonyCheckbox`, `SymfonyTextarea` | | `radio`, `checkbox`, `textarea` |
 | `SymfonyInput` | input of the type of the field | `text`, `email`, `integer`, `number`, `hidden`, `password`, `url`, ... |
 | `SymfonyFieldset` | the rows of a compound field (`form_widget_compound`) | anything else |
@@ -304,7 +306,7 @@ the app does not need the translations in the browser. Without it, the component
 
 The `data` and `value` vars of compound forms with children (the root form, embedded forms, collections) are not
 serialized: they hold the whole data (eg. the entity and everything it references), a big payload that may expose
-fields that are not in the form. The components build the model from the children. Choices, date times, forms with a
+fields that are not in the form. The components build the model from the children. Choices, forms with a
 `vue_component` and forms with the `vue_data` option keep them; `compound_data: true` serializes them everywhere.
 
 ```php
