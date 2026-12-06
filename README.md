@@ -250,6 +250,32 @@ export default {
 };
 ```
 
+With the Composition API (`<script setup>`) `useSymfonyField()` gives the same: the model (a ref, two-way bound),
+`containerAttr` / `widgetAttr`, `trans`, `getComponent`, the rendered fields of the form (`rendered`) and the options:
+
+```vue
+<script setup>
+import { computed } from 'vue';
+import { useSymfonyField, symfonyFieldProps, symfonyFieldEmits } from '@padam87/symfony-form-vue';
+
+const props = defineProps(symfonyFieldProps);
+const emit = defineEmits(symfonyFieldEmits);
+const { model, widgetAttr, trans } = useSymfonyField(props, emit);
+
+const options = computed(() => props.form.vars.choices.map(choice => ({
+    id: choice.value,
+    text: trans(choice.label, props.form.vars.choice_translation_domain),
+})));
+</script>
+
+<template>
+    <PartnerSelect v-model="model" :options="options" v-bind="widgetAttr" />
+</template>
+```
+
+The built-in components use the mixin (their computed properties and methods can be overridden with `extends`), both
+share the same helpers (`containerAttrOf`, `widgetAttrOf`).
+
 Overriding a built-in component (`components: { SymfonyLabel: MyLabel }`) replaces it everywhere: the built-in
 components render their children by their global names (`SymfonyRow` its `SymfonyLabel`, `SymfonyFieldset` its
 `SymfonyRow`, `SymfonyChoice` its `SymfonyCheckbox` / `SymfonyRadio`, ...). An override can extend the built-in one:
