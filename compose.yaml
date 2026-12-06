@@ -1,0 +1,17 @@
+# The development environment of the two packages:
+#   docker compose run --rm php composer install
+#   docker compose run --rm php composer test
+#   docker compose run --rm node npm install
+#   docker compose run --rm node npm test
+services:
+    php:
+        build: docker/php
+        working_dir: /app
+        volumes:
+            - .:/app
+
+    node:
+        image: node:22-alpine
+        working_dir: /app/assets
+        volumes:
+            - .:/app
