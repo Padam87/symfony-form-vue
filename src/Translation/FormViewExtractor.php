@@ -1,0 +1,167 @@
+<?php
+
+namespace Padam87\SymfonyFormVueBundle\Translation;
+
+use Symfony\Component\Form\ChoiceList\View\ChoiceGroupView;
+use Symfony\Component\Form\ChoiceList\View\ChoiceView;
+use Symfony\Component\Form\FormFactoryInterface;
+use Symfony\Component\Form\FormTypeInterface;
+use Symfony\Component\Form\FormView;
+use Symfony\Component\Translation\Extractor\ExtractorInterface;
+use Symfony\Component\Translation\MessageCatalogue;
+
+/**
+ * Extracts the labels, helps, placeholders and choice labels of the form types (translation:extract):
+ * the forms rendered by Vue are not in the twig templates.
+ *
+ * Every form type (form.type tagged service) is created with the default options, types that can not be created
+ * (eg. required options) are skipped.
+ */
+class FormViewExtractor implements ExtractorInterface
+{
+    private bool $extracted = false;
+
+    private string $prefix = '';
+
+    /**
+     * @param iterable<FormTypeInterface> $types
+     * @param string[] $excludedTypes class names of the types not extracted (nor their subclasses)
+     */
+    public function __construct(
+        private readonly iterable $types,
+        private readonly FormFactoryInterface $factory,
+        private readonly array $excludedTypes = [],
+    ) {
+    }
+
+    public function extract(string|iterable $resource, MessageCatalogue $catalogue): void
+    {
+        // the forms are not in the resources (directories), extracted once
+        if ($this->extracted) {
+            return;
+        }
+
+        $this->extracted = true;
+
+        foreach ($this->types as $type) {
+            foreach ($this->excludedTypes as $excluded) {
+                if ($type instanceof $excluded) {
+                    continue 2;
+                }
+            }
+
+            if (null === $view = $this->createView($type)) {
+                continue;
+            }
+
+            foreach ($this->extractView($view) as [$id, $translation, $domain]) {
+                if (!$catalogue->has($id, $domain)) {
+                    $catalogue->set($id, $this->prefix.$translation, $domain);
+                }
+            }
+        }
+    }
+
+    private function createView(FormTypeInterface $type): ?FormView
+    {
+        // without the csrf extension (csrf disabled) the option does not exist
+        foreach ([['csrf_protection' => false], []] as $options) {
+            try {
+                return $this->factory->create($type::class, null, $options)->createView();
+            } catch (\Throwable) {
+            }
+        }
+
+        return null;
+    }
+
+    public function setPrefix(string $prefix): void
+    {
+        $this->prefix = $prefix;
+    }
+
+    /**
+     * @return iterable<array{string, string, string}> id, translation, domain
+     */
+    protected function extractView(FormView $view, string $parentDomain = 'messages'): iterable
+    {
+        foreach ($view->children as $field) {
+            $vars = $field->vars;
+
+            if (($vars['name'] ?? null) === '_token') {
+                continue;
+            }
+
+            $domain = $vars['translation_domain'] ?? $parentDomain;
+
+            if ($domain !== false) {
+                foreach ([$vars['help'] ?? null, $vars['attr']['placeholder'] ?? null, \is_string($vars['placeholder'] ?? null) ? $vars['placeholder'] : null] as $text) {
+                    if (\is_string($text) && $text !== '') {
+                        yield [$text, $text, $domain];
+                    }
+                }
+
+                if (null !== $label = $this->label($vars)) {
+                    yield [$label, is_numeric($vars['name']) ? $label : (string) $vars['name'], $domain];
+                }
+            }
+
+            if (\array_key_exists('choices', $vars)) {
+                $choiceDomain = $vars['choice_translation_domain'] ?? $domain;
+
+                if ($choiceDomain !== false && \is_string($choiceDomain)) {
+                    yield from $this->extractChoices($vars['choices'], $choiceDomain);
+                }
+
+                // the children of an expanded choice are its choices
+                continue;
+            }
+
+            if (\is_string($domain)) {
+                yield from $this->extractView($field, $domain);
+            }
+        }
+    }
+
+    /**
+     * @param array<ChoiceView|ChoiceGroupView> $choices
+     *
+     * @return iterable<array{string, string, string}>
+     */
+    private function extractChoices(array $choices, string $domain): iterable
+    {
+        foreach ($choices as $choice) {
+            if ($choice instanceof ChoiceGroupView) {
+                yield [$choice->label, $choice->label, $domain];
+                yield from $this->extractChoices($choice->choices, $domain);
+            } elseif ($choice instanceof ChoiceView && \is_string($choice->label) && $choice->label !== '') {
+                yield [$choice->label, $choice->label, $domain];
+            }
+        }
+    }
+
+    /**
+     * The label, or the resolved label format (see LabelFormatExtension).
+     */
+    private function label(array $vars): ?string
+    {
+        $label = $vars['label'] ?? null;
+
+        if ($label === false) {
+            return null;
+        }
+
+        if ($label === null) {
+            if (null === $format = $vars['label_format'] ?? null) {
+                return null;
+            }
+
+            $label = strtr((string) $format, [
+                '%name%' => (string) $vars['name'],
+                '%id%' => $vars['id'],
+            ]);
+        }
+
+        return \is_string($label) && $label !== '' ? $label : null;
+    }
+}
