@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Padam87\SymfonyFormVueBundle\Tests\Serializer;
 
 use Padam87\SymfonyFormVueBundle\Serializer\FormViewConverter;
@@ -30,7 +32,7 @@ class FormViewConverterTest extends TestCase
                 'choices' => ['group' => ['choice.x' => 'x'], 'choice.y' => 'y'],
                 'choice_translation_domain' => 'choices',
             ])
-            ->add('status', ChoiceType::class, ['choices' => [Status::Open], 'choice_label' => fn (Status $status) => $status, 'choice_value' => fn (?Status $status) => $status?->name])
+            ->add('status', ChoiceType::class, ['choices' => [Status::Open], 'choice_label' => fn (Status $status): Status => $status, 'choice_value' => fn (?Status $status) => $status?->name])
             ->getForm()
             ->createView();
     }
@@ -65,7 +67,7 @@ class FormViewConverterTest extends TestCase
 
     public function testTranslatablesWithoutTranslator(): void
     {
-        $this->assertSame(['message' => null, 'parameters' => [], 'domain' => false], (new FormViewConverter())->convert($this->view()['note'])['vars']['help']);
+        $this->assertSame(['message' => null, 'parameters' => [], 'domain' => false], new FormViewConverter()->convert($this->view()['note'])['vars']['help']);
     }
 
     public function testServerSideTranslation(): void

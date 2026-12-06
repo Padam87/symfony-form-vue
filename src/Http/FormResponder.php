@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Padam87\SymfonyFormVueBundle\Http;
 
 use JMS\Serializer\SerializationContext;
@@ -39,6 +41,7 @@ class FormResponder
 
     /**
      * @param array<string, mixed> $extra more keys of the body, serialized with the form
+     * @param array<string, string|string[]> $headers
      * @param bool $data false: no data of the form (see FormViewConverter), eg. the model is in the app already
      */
     public function respond(FormInterface|FormView $form, array $extra = [], ?int $status = null, array $headers = [], bool $data = true): JsonResponse
@@ -54,6 +57,9 @@ class FormResponder
         return $response;
     }
 
+    /**
+     * @param array<string, mixed> $body
+     */
     private function serialize(array $body, bool $data): string
     {
         if ($this->serializer instanceof JmsSerializerInterface) {

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Padam87\SymfonyFormVueBundle\DependencyInjection;
 
 use Symfony\Component\Config\Definition\Builder\TreeBuilder;

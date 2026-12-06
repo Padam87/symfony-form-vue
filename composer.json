@@ -38,11 +38,19 @@
         "symfony/translation": "^6.4 || ^7.0 || ^8.0",
         "symfony/security-csrf": "^6.4 || ^7.0 || ^8.0",
         "jms/serializer-bundle": "^5.0",
-        "symfony/serializer": "^6.4 || ^7.0 || ^8.0"
+        "symfony/serializer": "^6.4 || ^7.0 || ^8.0",
+        "phpstan/phpstan": "^2.1",
+        "rector/rector": "^2.0"
     },
     "autoload-dev": {
         "psr-4": {
             "Padam87\\SymfonyFormVueBundle\\Tests\\": "tests/"
         }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "phpstan": "phpstan analyse",
+        "rector": "rector process --dry-run",
+        "rector-fix": "rector process"
     }
 }

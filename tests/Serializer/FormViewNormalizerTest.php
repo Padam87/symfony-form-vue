@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Padam87\SymfonyFormVueBundle\Tests\Serializer;
 
 use JMS\Serializer\Handler\HandlerRegistryInterface;
@@ -39,6 +41,11 @@ class FormViewNormalizerTest extends TestCase
         return $form->createView();
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     *
+     * @return array<string, mixed>
+     */
     private function jms(FormView $view, array $attributes = []): array
     {
         $serializer = SerializerBuilder::create()
@@ -54,6 +61,11 @@ class FormViewNormalizerTest extends TestCase
         return json_decode($serializer->serialize($view, 'json', $context), true);
     }
 
+    /**
+     * @param array<string, mixed> $context
+     *
+     * @return array<string, mixed>
+     */
     private function symfony(FormView $view, array $context = []): array
     {
         $serializer = new Serializer([new FormViewNormalizer(new FormViewConverter()), new DateTimeNormalizer(), new ObjectNormalizer()], [new JsonEncoder()]);

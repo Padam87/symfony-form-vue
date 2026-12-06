@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Padam87\SymfonyFormVueBundle\Form\Extension;
 
 use Symfony\Component\Form\AbstractTypeExtension;
@@ -70,6 +72,8 @@ class CollectionTypeExtension extends AbstractTypeExtension
 
     /**
      * An entry of the entry type, not required (none of its fields), not mapped to the data of the collection.
+     *
+     * @param array<string, mixed> $options
      */
     private function createBatchView(FormView $view, FormInterface $form, array $options): FormView
     {

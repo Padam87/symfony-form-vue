@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Padam87\SymfonyFormVueBundle\Tests\Serializer;
 
 use JMS\Serializer\Handler\HandlerRegistryInterface;
@@ -21,6 +23,9 @@ use Symfony\Component\Form\FormView;
 
 class FormViewHandlerTest extends TestCase
 {
+    /**
+     * @return array<string, mixed>
+     */
     private function serialize(FormInterface|FormView $form, FormViewHandler $handler = new FormViewHandler(), ?SerializationContext $context = null): array
     {
         $serializer = SerializerBuilder::create()
@@ -159,7 +164,7 @@ class FormViewHandlerTest extends TestCase
         $this->assertArrayNotHasKey('data', $view['vars']);
 
         foreach ($view['children'] as $name => $child) {
-            $this->assertArrayNotHasKey('data', $child['vars'], $name);
+            $this->assertArrayNotHasKey('data', $child['vars'], (string) $name);
             $this->assertNoData($child);
         }
     }

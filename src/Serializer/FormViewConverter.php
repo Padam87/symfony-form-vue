@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Padam87\SymfonyFormVueBundle\Serializer;
 
 use Symfony\Component\Form\ChoiceList\View\ChoiceGroupView;
@@ -51,7 +53,7 @@ class FormViewConverter
         private readonly ?TranslatorInterface $translator = null,
         private readonly bool $serverSideTranslation = false,
     ) {
-        if ($this->serverSideTranslation && null === $this->translator) {
+        if ($this->serverSideTranslation && !$this->translator instanceof TranslatorInterface) {
             throw new \LogicException('Translating the forms needs the translator (composer require symfony/translation).');
         }
     }
@@ -80,10 +82,10 @@ class FormViewConverter
         unset($vars['vue_data']);
 
         if (($vars['errors'] ?? null) instanceof FormErrorIterator) {
-            $vars['errors'] = ['errors' => array_values(array_map(
-                fn (FormError $error) => $error->getMessage(),
+            $vars['errors'] = ['errors' => array_map(
+                fn (FormError $error): string => $error->getMessage(),
                 iterator_to_array($vars['errors'], false)
-            ))];
+            )];
         }
 
         $vars = $this->convertTexts($vars);
@@ -96,6 +98,10 @@ class FormViewConverter
 
     /**
      * The labels, helps, placeholders and choices: translatables converted, or everything translated (server side translation).
+     *
+     * @param array<string, mixed> $vars
+     *
+     * @return array<string, mixed>
      */
     private function convertTexts(array $vars): array
     {
@@ -141,6 +147,8 @@ class FormViewConverter
 
     /**
      * @param array<ChoiceView|ChoiceGroupView> $choices
+     *
+     * @return array<array<string, mixed>>
      */
     private function choices(array $choices, string|false|null $domain): array
     {
@@ -152,15 +160,13 @@ class FormViewConverter
                     'label' => $this->text($choice->label, $domain, []),
                     'choices' => $this->choices($choice->choices, $domain),
                 ];
-            } elseif ($choice instanceof ChoiceView) {
+            } else {
                 $converted[$key] = [
                     'value' => $choice->value,
                     'label' => $this->text($choice->label, $domain, $choice->labelTranslationParameters),
                     'attr' => $choice->attr,
                     'label_translation_parameters' => $choice->labelTranslationParameters,
                 ];
-            } else {
-                $converted[$key] = $choice;
             }
         }
 
@@ -170,6 +176,8 @@ class FormViewConverter
     /**
      * A text of the form, like the form theme: a translatable is always translated (its own domain), a string in the
      * translation domain of the form (not when it is false).
+     *
+     * @param array<string, mixed> $parameters
      */
     private function text(mixed $text, string|false|null $domain, array $parameters): mixed
     {
@@ -195,7 +203,7 @@ class FormViewConverter
 
         if ($text instanceof TranslatableInterface) {
             return [
-                'message' => null !== $this->translator ? $text->trans($this->translator) : ($text instanceof \Stringable ? (string) $text : null),
+                'message' => $this->translator instanceof TranslatorInterface ? $text->trans($this->translator) : ($text instanceof \Stringable ? (string) $text : null),
                 'parameters' => [],
                 'domain' => false,
             ];
@@ -209,7 +217,7 @@ class FormViewConverter
      */
     private function isWithoutData(FormView $view): bool
     {
-        for ($current = $view; null !== $current; $current = $current->parent) {
+        for ($current = $view; $current instanceof FormView; $current = $current->parent) {
             if (false === ($current->vars['vue_data'] ?? null)) {
                 return true;
             }

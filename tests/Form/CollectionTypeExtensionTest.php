@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Padam87\SymfonyFormVueBundle\Tests\Form;
 
 use Padam87\SymfonyFormVueBundle\Form\Extension\CollectionTypeExtension;
@@ -24,7 +26,7 @@ class CollectionTypeExtensionTest extends TestCase
         $builder = Forms::createFormFactoryBuilder()->addTypeExtension(new CollectionTypeExtension());
 
         if ($csrf) {
-            $manager = $this->createMock(CsrfTokenManagerInterface::class);
+            $manager = $this->createStub(CsrfTokenManagerInterface::class);
             $manager->method('getToken')->willReturn(new CsrfToken('form', 'token'));
             $builder->addExtension(new CsrfExtension($manager));
         }
@@ -32,6 +34,10 @@ class CollectionTypeExtensionTest extends TestCase
         return $builder->getFormFactory();
     }
 
+    /**
+     * @param array<string, mixed> $options
+     * @param array<string, mixed> $data
+     */
     private function form(array $options, array $data = ['items' => [['name' => 'a', 'kind' => 'x']]], bool $csrf = false): FormInterface
     {
         return $this->factory($csrf)

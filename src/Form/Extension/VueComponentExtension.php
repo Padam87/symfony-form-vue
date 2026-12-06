@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Padam87\SymfonyFormVueBundle\Form\Extension;
 
 use Symfony\Component\Form\AbstractTypeExtension;

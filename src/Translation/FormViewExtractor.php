@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Padam87\SymfonyFormVueBundle\Translation;
 
 use Psr\Log\LoggerInterface;
@@ -58,7 +60,7 @@ class FormViewExtractor implements ExtractorInterface
                 }
             }
 
-            if (null === $view = $this->createView($type)) {
+            if (!($view = $this->createView($type)) instanceof FormView) {
                 continue;
             }
 
@@ -86,7 +88,7 @@ class FormViewExtractor implements ExtractorInterface
 
         $this->logger->notice('The texts of the form type "{type}" are not extracted, it can not be created with the default options: {error}', [
             'type' => $type::class,
-            'error' => $error?->getMessage(),
+            'error' => $error->getMessage(),
         ]);
 
         return null;
@@ -155,9 +157,9 @@ class FormViewExtractor implements ExtractorInterface
             if ($choice instanceof ChoiceGroupView) {
                 yield [$choice->label, $choice->label, $domain];
                 yield from $this->extractChoices($choice->choices, $domain);
-            } elseif ($choice instanceof ChoiceView && \is_string($choice->label) && $choice->label !== '') {
+            } elseif (\is_string($choice->label) && $choice->label !== '') {
                 yield [$choice->label, $choice->label, $domain];
-            } elseif ($choice instanceof ChoiceView) {
+            } else {
                 yield from $this->translatable($choice->label);
             }
         }
@@ -177,6 +179,9 @@ class FormViewExtractor implements ExtractorInterface
 
     /**
      * The label, or the resolved label format (see LabelFormatExtension).
+     */
+    /**
+     * @param array<string, mixed> $vars
      */
     private function label(array $vars): ?string
     {

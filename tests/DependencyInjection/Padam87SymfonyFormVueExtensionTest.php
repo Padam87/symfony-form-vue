@@ -1,7 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Padam87\SymfonyFormVueBundle\Tests\DependencyInjection;
 
+use JMS\SerializerBundle\JMSSerializerBundle;
 use Padam87\SymfonyFormVueBundle\DependencyInjection\Padam87SymfonyFormVueExtension;
 use Padam87\SymfonyFormVueBundle\Http\FormResponder;
 use PHPUnit\Framework\TestCase;
@@ -9,11 +12,15 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 
 class Padam87SymfonyFormVueExtensionTest extends TestCase
 {
+    /**
+     * @param array<string, mixed> $config
+     * @param array<string, class-string> $bundles
+     */
     private function load(array $config = [], array $bundles = []): ContainerBuilder
     {
         $container = new ContainerBuilder();
         $container->setParameter('kernel.bundles', $bundles);
-        (new Padam87SymfonyFormVueExtension())->load([$config], $container);
+        new Padam87SymfonyFormVueExtension()->load([$config], $container);
 
         return $container;
     }
@@ -69,7 +76,7 @@ class Padam87SymfonyFormVueExtensionTest extends TestCase
 
     public function testJmsResponder(): void
     {
-        $container = $this->load([], ['JMSSerializerBundle' => 'JMS\SerializerBundle\JMSSerializerBundle']);
+        $container = $this->load([], ['JMSSerializerBundle' => JMSSerializerBundle::class]);
 
         $this->assertSame('jms_serializer', (string) $container->getDefinition('padam87_symfony_form_vue.http.form_responder')->getArgument('$serializer'));
     }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Padam87\SymfonyFormVueBundle\Serializer;
 
 use JMS\Serializer\Context;
@@ -22,6 +24,9 @@ class FormViewHandler implements SubscribingHandlerInterface
     ) {
     }
 
+    /**
+     * @return list<array<string, int|string>>
+     */
     public static function getSubscribingMethods(): array
     {
         return [
@@ -35,15 +40,17 @@ class FormViewHandler implements SubscribingHandlerInterface
     }
 
     /**
+     * @param array<string, mixed> $type
+     *
      * @return array{vars: mixed, children: mixed}
      */
     public function serializeFormView(JsonSerializationVisitor $visitor, FormView $view, array $type, Context $context): array
     {
-        $withData = !($context->hasAttribute(self::DATA_ATTRIBUTE) && false === $context->getAttribute(self::DATA_ATTRIBUTE));
+        $withData = !$context->hasAttribute(self::DATA_ATTRIBUTE) || false !== $context->getAttribute(self::DATA_ATTRIBUTE);
         $converted = $this->converter->convert($view, $withData);
 
         return [
-            'vars' => $visitor->visitArray($converted['vars'], []),
+            'vars' => $visitor->visitArray($converted['vars'], ['name' => 'array', 'params' => []]),
             'children' => $visitor->visitArray($converted['children'], ['name' => 'array', 'params' => [['name' => 'string'], ['name' => FormView::class]]]),
         ];
     }

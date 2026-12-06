@@ -1,7 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Padam87\SymfonyFormVueBundle\Tests\Http;
 
+use Symfony\Component\Form\FormError;
 use JMS\Serializer\Handler\HandlerRegistryInterface;
 use JMS\Serializer\SerializerBuilder;
 use Padam87\SymfonyFormVueBundle\Http\FormResponder;
@@ -21,6 +24,9 @@ use Symfony\Component\Serializer\Serializer;
 
 class FormResponderTest extends TestCase
 {
+    /**
+     * @return array<string, array{FormResponder}>
+     */
     public static function responders(): array
     {
         $jms = SerializerBuilder::create()
@@ -68,7 +74,7 @@ class FormResponderTest extends TestCase
     {
         $form = $this->form();
         $form->submit(['name' => 'Alice']);
-        $form->get('name')->addError(new \Symfony\Component\Form\FormError('Wrong'));
+        $form->get('name')->addError(new FormError('Wrong'));
 
         $this->assertSame(422, $responder->respond($form)->getStatusCode());
         $this->assertSame(201, $responder->respond($form, status: 201)->getStatusCode());

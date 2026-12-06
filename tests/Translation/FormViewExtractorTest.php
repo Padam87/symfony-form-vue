@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Padam87\SymfonyFormVueBundle\Tests\Translation;
 
 use Padam87\SymfonyFormVueBundle\Translation\FormViewExtractor;
@@ -22,9 +24,14 @@ class FormViewExtractorTest extends TestCase
     {
         $catalogue = new MessageCatalogue('en');
         $logger = new class extends AbstractLogger {
+            /** @var list<array{mixed, mixed}> */
             public array $logs = [];
 
-            public function log($level, \Stringable|string $message, array $context = []): void
+            /**
+             * @param string|\Stringable $message psr/log 1 has no parameter types
+             * @param array<string, mixed> $context
+             */
+            public function log($level, $message, array $context = []): void
             {
                 $this->logs[] = [$level, $context['type'] ?? null];
             }
@@ -75,7 +82,7 @@ class ExtractedType extends AbstractType
             ->add('raw', ChoiceType::class, ['label' => false, 'choices' => ['untranslated' => 1], 'choice_translation_domain' => false, 'expanded' => true])
             ->add('address', FormType::class, ['label_format' => 'f.%name%', 'translation_domain' => 'admin'])
             ->add('note', TextType::class, ['label' => new TranslatableMessage('label.note', [], 'notes')])
-            ->add('pick', ChoiceType::class, ['label' => false, 'choices' => [1], 'choice_label' => fn () => new TranslatableMessage('choice.translatable', [], 'notes')])
+            ->add('pick', ChoiceType::class, ['label' => false, 'choices' => [1], 'choice_label' => fn (): TranslatableMessage => new TranslatableMessage('choice.translatable', [], 'notes')])
             ->add('save', SubmitType::class, ['label' => 'btn.save']);
 
         $builder->get('address')->add('innerField', TextType::class);

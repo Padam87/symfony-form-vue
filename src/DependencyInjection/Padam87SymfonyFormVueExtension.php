@@ -1,7 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Padam87\SymfonyFormVueBundle\DependencyInjection;
 
+use JMS\SerializerBundle\JMSSerializerBundle;
 use Padam87\SymfonyFormVueBundle\Translation\FormViewExtractor;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\Argument\TaggedIteratorArgument;
@@ -32,7 +35,7 @@ class Padam87SymfonyFormVueExtension extends Extension
 
         if ('auto' === $serializer) {
             $bundles = $container->hasParameter('kernel.bundles') ? $container->getParameter('kernel.bundles') : [];
-            $serializer = \in_array('JMS\\SerializerBundle\\JMSSerializerBundle', $bundles, true) ? 'jms' : 'symfony';
+            $serializer = \in_array(JMSSerializerBundle::class, $bundles, true) ? 'jms' : 'symfony';
         }
 
         $container->getDefinition('padam87_symfony_form_vue.http.form_responder')
