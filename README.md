@@ -1,0 +1,266 @@
+# Symfony Form Vue
+
+Render Symfony forms with Vue 3: the bundle serializes the form views to JSON, the Vue components render them like the
+Twig form theme does (rows, labels, widgets, helps, errors).
+
+The repository holds two packages:
+
+| Package | Where | What |
+|---|---|---|
+| `padam87/symfony-form-vue` (composer) | repository root (`src/`) | Symfony bundle: the JMS serializer handler of the form views, form type extensions, a translation extractor |
+| `@padam87/symfony-form-vue` (npm) | `assets/` | Vue 3 plugin and components |
+
+The npm package ships inside the composer package, so an app installs it from `vendor/` (like the Symfony UX packages),
+and both always come from the same version.
+
+## Installation
+
+### Bundle
+
+```json
+// composer.json
+"repositories": [
+    { "type": "vcs", "url": "https://github.com/Padam87/symfony-form-vue.git" }
+],
+"require": {
+    "padam87/symfony-form-vue": "dev-main"
+}
+```
+
+```php
+// config/bundles.php
+Padam87\SymfonyFormVueBundle\Padam87SymfonyFormVueBundle::class => ['all' => true],
+```
+
+The bundle needs `jms/serializer-bundle`. Serialize nulls: the components expect the null vars (eg. `placeholder`, `data`).
+
+```yaml
+# config/packages/jms_serializer.yaml
+jms_serializer:
+    default_context:
+        serialization:
+            serialize_null: true
+```
+
+### Vue package
+
+```json
+// package.json
+"dependencies": {
+    "@padam87/symfony-form-vue": "file:vendor/padam87/symfony-form-vue/assets"
+}
+```
+
+The package is plain ES modules and `.vue` single file components (no build step), the app's bundler (Webpack Encore
+with `vue-loader`, Vite) compiles them. Peer dependencies: `vue` ^3.4, `pinia` ^2.1 or ^3.
+
+```js
+import { createApp } from 'vue';
+import { createPinia } from 'pinia';
+import SymfonyForm from '@padam87/symfony-form-vue';
+
+const app = createApp(App);
+
+app.use(createPinia());
+app.use(SymfonyForm, {
+    trans: (id, parameters, domain) => translator.trans(id, parameters, domain),
+});
+```
+
+## Usage
+
+The controller answers the serialized form view, the component renders it:
+
+```php
+#[Route('/profile', methods: ['GET', 'POST'])]
+public function profile(Request $request, SerializerInterface $serializer): JsonResponse
+{
+    $form = $this->createForm(ProfileType::class, $this->getUser());
+    $form->handleRequest($request); // or $form->submit($request->toArray()) for a json body
+
+    if ($form->isSubmitted() && $form->isValid()) {
+        // ...
+    }
+
+    return new JsonResponse(
+        $serializer->toArray($form->createView()),
+        $form->isSubmitted() ? 422 : 200
+    );
+}
+```
+
+```vue
+<template>
+    <SymfonyForm v-if="form" :form="form" v-model="model" @submit.prevent="submit">
+        <template #after>
+            <button type="submit" class="btn btn-primary">Save</button>
+        </template>
+    </SymfonyForm>
+</template>
+
+<script>
+import { createModel } from '@padam87/symfony-form-vue';
+
+export default {
+    data: () => ({ form: null, model: null }),
+    async created() {
+        this.form = await (await fetch('/profile')).json();
+        this.model = createModel(this.form);
+    },
+    methods: {
+        submit(event) {
+            // the model (json), or new FormData(event.target) (the form data, eg. with files)
+        },
+    },
+};
+</script>
+```
+
+### The model
+
+`createModel(form)` builds the model of a form: an object of its fields, the value of a choice, the (serialized) data of
+the other fields. Every component takes and emits its part of the model (`v-model`), so the model of `SymfonyForm` is the
+data of the whole form, it can be posted as json (`$form->submit($request->toArray())`). The inputs carry their names too,
+the form can be posted as form data as well.
+
+### Custom layouts
+
+Without a `fields` slot `SymfonyForm` renders a row of every field. With a `fields` slot the fields are rendered by the
+slot, the ones it does not render are rendered at the end (`SymfonyRest`, like `form_end` in Twig, eg. the `_token`):
+
+```vue
+<SymfonyForm :form="form" v-model="model">
+    <template #fields>
+        <div class="row">
+            <SymfonyRow class="col-6" :form="form.children.firstName" v-model="model.firstName" />
+            <SymfonyRow class="col-6" :form="form.children.lastName" v-model="model.lastName" />
+        </div>
+    </template>
+</SymfonyForm>
+```
+
+The rendered fields are tracked by the `renderedStore` (pinia):
+
+- `markRendered(...fields)` / `unmarkRendered(...fields)`: the component renders the fields itself (like `setRendered()` in Twig)
+- `hold(form, uid)` / `release(form, uid)`: the rest waits, eg. while the layout loads its data
+
+### Components
+
+| Component | Renders | Block prefix |
+|---|---|---|
+| `SymfonyForm` | the `<form>`, its errors, the rows (or the `fields` slot), the rest | |
+| `SymfonyRow` | label, widget, help, errors (`form_row`) | |
+| `SymfonyField` | the widget, resolved by the block prefixes (`form_widget`) | |
+| `SymfonyRest` | the rows not rendered yet (`form_rest`) | |
+| `SymfonyLabel`, `SymfonyHelp`, `SymfonyErrors` | `form_label`, `form_help`, `form_errors` | |
+| `SymfonyButton` | button, submit, reset | `button` |
+| `SymfonyChoice` | native select (groups as optgroups) or checkboxes / radios when expanded | `choice` |
+| `SymfonyCollection` | a table of the entries, add / remove | `collection` |
+| `SymfonyDateTime` | date + time inputs, or a `datetime-local` input | `datetime` |
+| `SymfonyDate`, `SymfonyTime` | `date` / `time` input (single_text widget) | `date`, `time` |
+| `SymfonyRadio`, `SymfonyCheckbox`, `SymfonyTextarea` | | `radio`, `checkbox`, `textarea` |
+| `SymfonyInput` | input of the type of the field | `text`, `email`, `integer`, `number`, `hidden`, `password`, `url`, ... |
+| `SymfonyFieldset` | the rows of a compound field (`form_widget_compound`) | anything else |
+
+The markup is the one of Symfony's `bootstrap_5_layout.html.twig`:
+
+- rows are `mb-3` divs (`row_attr.class` instead), compound fields are fieldsets with a `col-form-label` legend,
+  hidden fields have no row, buttons no label; `form-floating` rows put the label after the widget
+- checkboxes and radio buttons are `form-check`s of the input and its label (`checkbox-inline` / `radio-inline` /
+  `checkbox-switch` label classes, `btn-check` inputs)
+- widgets get `is-invalid`, `aria-invalid` and `aria-describedby` (help, errors); money and percent fields an
+  `input-group`; color and range inputs `form-control-color` / `form-range`
+- helps are `form-text mb-0 help-text`, errors `invalid-feedback d-block` (an `alert alert-danger` for the form itself)
+- submit buttons are `btn-primary`, the other buttons `btn-secondary` by default
+- methods other than GET and POST are sent as POST with a `_method` field
+
+The collection is not in the theme (Twig renders its entries as rows with a `data-prototype`): it is a `table` of the
+entries, with remove buttons and an add button below.
+
+### Plugin options
+
+```js
+app.use(SymfonyForm, {
+    // translator of the labels, helps, placeholders, choices: (id, parameters, domain) => string
+    trans: (id) => id,
+    // icon classes of the collection buttons, bootstrap icons by default
+    icons: { add: 'bi bi-plus', remove: 'bi bi-dash' },
+    // (form) => component name or null, asked before the built-in resolution
+    resolvers: [],
+    // components registered instead of the built-in ones (by name), or extra ones
+    components: {},
+});
+```
+
+### Custom components
+
+A field is rendered by the component named by its `vue_component` var, when it has one:
+
+```php
+$builder->add('partner', EntityType::class, ['class' => Partner::class, 'vue_component' => 'PartnerSelector']);
+
+// or in the form type
+public function buildView(FormView $view, FormInterface $form, array $options): void
+{
+    $view->vars['vue_component'] = 'InvoiceForm';
+}
+```
+
+The component has to be registered globally (`app.component()`, or the `components` option). The `formMixin` gives it
+the props (`form`, `modelValue`, `label`), the model and the helpers (`getComponent`, `trans`, `widgetAttr`):
+
+```js
+import { formMixin } from '@padam87/symfony-form-vue';
+
+export default {
+    name: 'PartnerSelector',
+    mixins: [formMixin],
+};
+```
+
+Overriding a built-in component (`components: { SymfonyChoice: MyChoice }`) replaces it where the fields are resolved by
+name (`SymfonyField`). The built-in components import their own children (eg. `SymfonyRow` its `SymfonyLabel`).
+
+## Bundle configuration
+
+```yaml
+padam87_symfony_form_vue:
+    # vars of the form views not serialized
+    excluded_vars: [form, cache_key]
+    # choices as lists, keyed objects are reordered by javascript (integer keys first)
+    choices_as_list: true
+    # resolve the labels of the fields without a label: their label_format or humanized name (the form theme does it in twig)
+    resolve_labels: true
+    translation_extractor:
+        # extract the labels of the form types (translation:extract), needs symfony/translation
+        enabled: false
+        # form types (class names) not extracted
+        excluded_types: []
+```
+
+### Serializer
+
+`FormView` is serialized as `{vars, children}`, a choice as `{value, label, attr, label_translation_parameters}`, a
+choice group as `{label, choices}`, the errors of a field as `{errors: [messages]}` (its own errors).
+
+### Form type extensions
+
+- **CollectionType**
+  - `prototype_name` var
+- **FormType**: `vue_component` option, see [Custom components](#custom-components)
+- **FormType, ButtonType**: the label of a field without a label is resolved like `form_label_content` in Twig: its
+  `label_format` (`%name%`, `%id%`), or its humanized name
+
+### Translation extractor
+
+The forms rendered by Vue are not in the Twig templates, `translation:extract` does not find their labels. With
+`translation_extractor.enabled` every form type (`form.type` services) is created with the default options and its
+labels, helps, placeholders and choices are extracted, in their translation domains. Types that can not be created
+(eg. required options) are skipped.
+
+## Tests
+
+```bash
+composer install
+vendor/bin/phpunit
+```
