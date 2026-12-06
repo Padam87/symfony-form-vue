@@ -33,7 +33,8 @@
     },
     "require-dev": {
         "phpunit/phpunit": "^9.6 || ^10.0 || ^11.0 || ^12.0",
-        "symfony/translation": "^6.4 || ^7.0 || ^8.0"
+        "symfony/translation": "^6.4 || ^7.0 || ^8.0",
+        "symfony/security-csrf": "^6.4 || ^7.0 || ^8.0"
     },
     "autoload-dev": {
         "psr-4": {
