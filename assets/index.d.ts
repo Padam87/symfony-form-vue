@@ -1,4 +1,4 @@
-import type {App, Component, ComputedRef, InjectionKey, Ref} from 'vue';
+import type {App, Component, ComputedRef, InjectionKey, PropType, Ref} from 'vue';
 
 // --- the serialized form view (see FormViewConverter of the bundle) ---
 
@@ -200,8 +200,8 @@ export interface SymfonyFieldProps {
 }
 
 export const symfonyFieldProps: {
-    form: Record<string, never>;
-    modelValue: { default: null };
+    form: { type: PropType<FormView>; required: true };
+    modelValue: { type: PropType<any>; default: null };
     label: { default: true };
 };
 export const symfonyFieldEmits: ['update:modelValue'];

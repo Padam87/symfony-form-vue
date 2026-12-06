@@ -75,7 +75,10 @@ export function resolveComponent(form, resolvers = []) {
  * The props of the form components: the form view, the model (v-model), and whether the label is rendered.
  */
 export const symfonyFieldProps = {
-    form: {},
+    form: {
+        type: Object,
+        required: true,
+    },
     modelValue: {
         default: null,
     },
