@@ -23,9 +23,19 @@ use Symfony\Component\Form\FormView;
  * they are the whole data (eg. an entity graph), a big payload that may expose fields that are not in the form. The
  * model is built from the children. Choices (the value of an expanded choice), date times (the model of their date and
  * time children), forms with a vue_component (a custom component may read them) and forms with the vue_data option keep them.
+ *
+ * Without data (the vue_data: false option of a form, for the form and its children, or the form_data: false attribute
+ * of the serialization context, for every form) no data and value is serialized, eg. when the model of the form is
+ * already in the app (a store) and is passed to the components (v-model). The value of checkboxes and radios is kept:
+ * it is the submitted value, not the data.
  */
 class FormViewHandler implements SubscribingHandlerInterface
 {
+    /**
+     * The serialization context attribute: false serializes no data, see the class doc.
+     */
+    public const string DATA_ATTRIBUTE = 'form_data';
+
     /**
      * @param string[] $excludedVars vars not serialized, eg. the view itself (form) or the twig block cache key
      * @param bool $choicesAsList choices as lists: a json object of mixed or unordered integer keys (groups, entity ids)
@@ -94,7 +104,15 @@ class FormViewHandler implements SubscribingHandlerInterface
     {
         $vars = array_diff_key($view->vars, array_flip($this->excludedVars));
 
-        if (!$this->compoundData && empty($vars['vue_data']) && $this->isModelOfChildren($view)) {
+        if ($this->isWithoutData($view, $context)) {
+            unset($vars['data']);
+
+            $prefixes = $vars['block_prefixes'] ?? [];
+
+            if (!\in_array('checkbox', $prefixes, true) && !\in_array('radio', $prefixes, true)) {
+                unset($vars['value']);
+            }
+        } elseif (!$this->compoundData && empty($vars['vue_data']) && $this->isModelOfChildren($view)) {
             unset($vars['data'], $vars['value']);
         }
 
@@ -117,6 +135,24 @@ class FormViewHandler implements SubscribingHandlerInterface
             'vars' => $visitor->visitArray($vars, []),
             'children' => $visitor->visitArray($view->children, ['name' => 'array', 'params' => [['name' => 'string'], ['name' => FormView::class]]]),
         ];
+    }
+
+    /**
+     * vue_data: false on the form or one of its parents, or the form_data: false attribute of the context.
+     */
+    private function isWithoutData(FormView $view, Context $context): bool
+    {
+        if ($context->hasAttribute(self::DATA_ATTRIBUTE) && false === $context->getAttribute(self::DATA_ATTRIBUTE)) {
+            return true;
+        }
+
+        for ($current = $view; null !== $current; $current = $current->parent) {
+            if (false === ($current->vars['vue_data'] ?? null)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

@@ -7,6 +7,7 @@ use JMS\Serializer\SerializationContext;
 use JMS\Serializer\SerializerBuilder;
 use Padam87\SymfonyFormVueBundle\Serializer\FormViewHandler;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\Extension\Core\Type\DateTimeType;
@@ -19,7 +20,7 @@ use Symfony\Component\Form\FormView;
 
 class FormViewHandlerTest extends TestCase
 {
-    private function serialize(FormInterface|FormView $form, FormViewHandler $handler = new FormViewHandler()): array
+    private function serialize(FormInterface|FormView $form, FormViewHandler $handler = new FormViewHandler(), ?SerializationContext $context = null): array
     {
         $serializer = SerializerBuilder::create()
             ->addDefaultHandlers()
@@ -28,7 +29,7 @@ class FormViewHandlerTest extends TestCase
             })
             ->build();
 
-        return $serializer->toArray($form instanceof FormView ? $form : $form->createView(), SerializationContext::create()->setSerializeNull(true));
+        return $serializer->toArray($form instanceof FormView ? $form : $form->createView(), ($context ?? SerializationContext::create())->setSerializeNull(true));
     }
 
     private function form(): FormInterface
@@ -102,6 +103,7 @@ class FormViewHandlerTest extends TestCase
             ->add('tags', CollectionType::class, ['entry_type' => TextType::class])
             ->add('kinds', ChoiceType::class, ['choices' => ['x' => 'x', 'y' => 'y'], 'multiple' => true, 'expanded' => true])
             ->add('at', DateTimeType::class, ['input' => 'datetime'])
+            ->add('agree', CheckboxType::class, ['mapped' => false, 'data' => true])
             ->getForm();
     }
 
@@ -145,5 +147,44 @@ class FormViewHandlerTest extends TestCase
         $data = $this->serialize($this->compoundForm(), new FormViewHandler(compoundData: true));
 
         $this->assertSame('hidden', $data['vars']['data']['secret']);
+    }
+
+    /**
+     * @param array<string, mixed> $view
+     */
+    private function assertNoData(array $view): void
+    {
+        $this->assertArrayNotHasKey('data', $view['vars']);
+
+        foreach ($view['children'] as $name => $child) {
+            $this->assertArrayNotHasKey('data', $child['vars'], $name);
+            $this->assertNoData($child);
+        }
+    }
+
+    public function testWithoutDataContextAttribute(): void
+    {
+        $context = SerializationContext::create()->setAttribute(FormViewHandler::DATA_ATTRIBUTE, false);
+        $data = $this->serialize($this->compoundForm(), context: $context);
+
+        $this->assertNoData($data);
+        $this->assertArrayNotHasKey('value', $data['children']['name']['vars']);
+        $this->assertArrayNotHasKey('value', $data['children']['kinds']['vars']);
+        $this->assertArrayNotHasKey('value', $data['children']['at']['vars']);
+        // the submitted values of checkboxes and radios
+        $this->assertSame('1', $data['children']['agree']['vars']['value']);
+        $this->assertSame('x', $data['children']['kinds']['children'][0]['vars']['value']);
+    }
+
+    public function testWithoutDataOption(): void
+    {
+        $view = $this->compoundForm()->createView();
+        $view['tags']->vars['vue_data'] = false;
+        $data = $this->serialize($view);
+
+        $this->assertNoData($data['children']['tags']);
+        $this->assertArrayNotHasKey('value', $data['children']['tags']['children'][0]['vars']);
+        $this->assertArrayNotHasKey('vue_data', $data['children']['tags']['vars']);
+        $this->assertSame('Bob', $data['children']['name']['vars']['value']);
     }
 }

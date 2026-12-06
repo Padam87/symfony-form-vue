@@ -20,7 +20,7 @@ class LabelAndComponentExtensionTest extends TestCase
             ->getFormFactory()
             ->createNamedBuilder('form', FormType::class, null, ['label_format' => 'form.%name%'])
             ->add('firstName', TextType::class, ['vue_component' => 'MyInput', 'vue_data' => true])
-            ->add('lastName', TextType::class, ['label' => 'Last', 'label_format' => 'x.%name%'])
+            ->add('lastName', TextType::class, ['label' => 'Last', 'label_format' => 'x.%name%', 'vue_data' => false])
             ->add('save', SubmitType::class)
             ->add('cancel', SubmitType::class, ['label_format' => '%id%'])
             ->getForm()
@@ -61,6 +61,7 @@ class LabelAndComponentExtensionTest extends TestCase
         $this->assertSame('MyInput', $view['firstName']->vars['vue_component']);
         $this->assertArrayNotHasKey('vue_component', $view['lastName']->vars);
         $this->assertTrue($view['firstName']->vars['vue_data']);
-        $this->assertArrayNotHasKey('vue_data', $view['lastName']->vars);
+        $this->assertFalse($view['lastName']->vars['vue_data']);
+        $this->assertArrayNotHasKey('vue_data', $view->vars);
     }
 }

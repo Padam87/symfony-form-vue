@@ -259,6 +259,24 @@ $this->createForm(InvoiceType::class, $invoice, ['vue_data' => true]);
 $builder->add('items', CollectionType::class, ['entry_type' => ItemType::class, 'entry_options' => ['vue_data' => true]]);
 ```
 
+Without data: when the model is already in the app (eg. a pinia store) and is passed to the form (`v-model`), no data
+and value is needed at all. `vue_data: false` drops them from a form and its children, the `form_data: false` attribute
+of the serialization context from every form of the response. The value of checkboxes and radios is kept (it is the
+submitted value, not the data).
+
+```php
+$this->createForm(InvoiceType::class, $invoice, ['vue_data' => false]);
+// or
+$serializer->serialize($form->createView(), 'json', SerializationContext::create()->setAttribute(FormViewHandler::DATA_ATTRIBUTE, false));
+```
+
+```vue
+<SymfonyForm :form="form" v-model="invoiceStore.invoice" />
+```
+
+Not a serializer group: groups replace the `Default` group of the whole response, the other objects serialized with the
+form would lose their properties.
+
 ### Form type extensions
 
 - **CollectionType**
