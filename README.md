@@ -7,7 +7,7 @@ The repository holds two packages:
 
 | Package | Where | What |
 |---|---|---|
-| `padam87/symfony-form-vue` (composer) | repository root (`src/`) | Symfony bundle: the JMS serializer handler of the form views, form type extensions, a translation extractor |
+| `padam87/symfony-form-vue` (composer) | repository root (`src/`) | Symfony bundle: the serialization of the form views (JMS or Symfony Serializer), a form response helper, form type extensions, a translation extractor |
 | `@padam87/symfony-form-vue` (npm) | `assets/` | Vue 3 plugin and components |
 
 The npm package ships inside the composer package, so an app installs it from `vendor/` (like the Symfony UX packages),
@@ -32,7 +32,9 @@ and both always come from the same version.
 Padam87\SymfonyFormVueBundle\Padam87SymfonyFormVueBundle::class => ['all' => true],
 ```
 
-The bundle needs `jms/serializer-bundle`. Serialize nulls: the components expect the null vars (eg. `placeholder`, `data`).
+The form views are serialized by the Symfony Serializer (`symfony/serializer`, a normalizer) or the JMS Serializer
+(`jms/serializer-bundle`, a handler), whichever the app uses. With JMS serialize the nulls: the components expect the
+null vars (eg. `placeholder`, `data`); the Symfony Serializer keeps them.
 
 ```yaml
 # config/packages/jms_serializer.yaml
@@ -67,11 +69,13 @@ app.use(SymfonyForm, {
 
 ## Usage
 
-The controller answers the serialized form view, the component renders it:
+The controller answers the serialized form view (`FormResponder`), the component renders it:
 
 ```php
+use Padam87\SymfonyFormVueBundle\Http\FormResponder;
+
 #[Route('/profile', methods: ['GET', 'POST'])]
-public function profile(Request $request, SerializerInterface $serializer): JsonResponse
+public function profile(Request $request, FormResponder $responder): Response
 {
     $form = $this->createForm(ProfileType::class, $this->getUser());
     $form->handleRequest($request); // or $form->submit($request->toArray()) for a json body
@@ -80,12 +84,19 @@ public function profile(Request $request, SerializerInterface $serializer): Json
         // ...
     }
 
-    return new JsonResponse(
-        $serializer->toArray($form->createView()),
-        $form->isSubmitted() ? 422 : 200
-    );
+    if (!$responder->wantsJson($request)) {
+        return $this->render('profile.html.twig'); // the page of the Vue app
+    }
+
+    return $responder->respond($form, ['title' => 'Profile']);
 }
 ```
+
+`respond()` answers `{form, ...extra}` (`form` is the serialized view): 422 for a submitted, invalid form, 200
+otherwise (or the `status` argument), `Vary: Accept` (the same url serves the html page and the json). `data: false`
+serializes no data (see [Serializer](#serializer)). `wantsJson()`: the request prefers json (`Accept`, or the `_format`
+of the route). The responder serializes with the configured `serializer` (JMS when JMSSerializerBundle is enabled, the
+Symfony Serializer otherwise).
 
 ```vue
 <template>
@@ -263,6 +274,10 @@ padam87_symfony_form_vue:
     choices_as_list: true
     # the data and value of compound forms with children (the whole data, eg. an entity graph)
     compound_data: false
+    # translate the labels, helps, placeholders and choices on the server (needs the translator)
+    server_side_translation: false
+    # the serializer of the FormResponder: auto (jms when JMSSerializerBundle is enabled), jms, symfony
+    serializer: auto
     # resolve the labels of the fields without a label: their label_format or humanized name (the form theme does it in twig)
     resolve_labels: true
     translation_extractor:
@@ -275,7 +290,17 @@ padam87_symfony_form_vue:
 ### Serializer
 
 `FormView` is serialized as `{vars, children}`, a choice as `{value, label, attr, label_translation_parameters}`, a
-choice group as `{label, choices}`, the errors of a field as `{errors: [messages]}` (its own errors).
+choice group as `{label, choices}`, the errors of a field as `{errors: [messages]}` (its own errors). The JMS handler
+(`FormViewHandler`) and the Symfony normalizer (`FormViewNormalizer`) give the same json (`FormViewConverter`).
+
+Translatable texts (labels, helps, placeholders, choice labels: `TranslatableInterface`, eg. `t('label.name')`):
+
+- a `TranslatableMessage` is serialized as `{message, parameters, domain}`, the components translate it in its own domain
+- other translatables (eg. enums) are translated on the server: `{message, parameters: [], domain: false}`
+
+With `server_side_translation: true` the texts are translated on the server, in their translation domains (like the form theme), and
+the `translation_domain` / `choice_translation_domain` vars are `false`, so the components do not translate them again:
+the app does not need the translations in the browser. Without it, the components translate with the `trans` option.
 
 The `data` and `value` vars of compound forms with children (the root form, embedded forms, collections) are not
 serialized: they hold the whole data (eg. the entity and everything it references), a big payload that may expose
@@ -297,7 +322,10 @@ submitted value, not the data).
 ```php
 $this->createForm(InvoiceType::class, $invoice, ['vue_data' => false]);
 // or
-$serializer->serialize($form->createView(), 'json', SerializationContext::create()->setAttribute(FormViewHandler::DATA_ATTRIBUTE, false));
+$responder->respond($form, data: false);
+// or with the serializer (JMS: the context attribute, Symfony: the context key)
+$serializer->serialize($form->createView(), 'json', SerializationContext::create()->setAttribute(FormViewConverter::DATA_ATTRIBUTE, false));
+$serializer->serialize($form->createView(), 'json', [FormViewConverter::DATA_ATTRIBUTE => false]);
 ```
 
 ```vue

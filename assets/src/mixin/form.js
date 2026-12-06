@@ -100,7 +100,7 @@ export default {
             const attr = Array.isArray(vars.attr) ? {} : { ...(vars.attr ?? {}) };
 
             for (const name of ['placeholder', 'title']) {
-                if (typeof attr[name] === 'string') {
+                if (typeof attr[name] === 'string' || (attr[name] !== null && typeof attr[name] === 'object' && 'message' in attr[name])) {
                     attr[name] = this.trans(attr[name], vars.translation_domain, vars.attr_translation_parameters);
                 }
             }

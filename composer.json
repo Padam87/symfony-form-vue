@@ -1,6 +1,6 @@
 {
     "name": "padam87/symfony-form-vue",
-    "description": "Serializes Symfony forms (FormView) to json, rendered by the Vue components of the bundled npm package.",
+    "description": "Serializes Symfony forms (FormView) to json (Symfony or JMS Serializer), rendered by the Vue components of the bundled npm package.",
     "type": "symfony-bundle",
     "license": "MIT",
     "keywords": [
@@ -21,10 +21,12 @@
         "symfony/dependency-injection": "^6.4 || ^7.0 || ^8.0",
         "symfony/form": "^6.4 || ^7.0 || ^8.0",
         "symfony/http-kernel": "^6.4 || ^7.0 || ^8.0",
-        "jms/serializer-bundle": "^5.0"
+        "symfony/http-foundation": "^6.4 || ^7.0 || ^8.0"
     },
     "suggest": {
-        "symfony/translation": "To extract the labels of the forms rendered by Vue (translation:extract)"
+        "symfony/serializer": "To serialize the form views with the Symfony Serializer",
+        "jms/serializer-bundle": "To serialize the form views with the JMS Serializer",
+        "symfony/translation": "To translate the forms on the server (translate) or extract their texts (translation:extract)"
     },
     "autoload": {
         "psr-4": {
@@ -34,7 +36,9 @@
     "require-dev": {
         "phpunit/phpunit": "^9.6 || ^10.0 || ^11.0 || ^12.0",
         "symfony/translation": "^6.4 || ^7.0 || ^8.0",
-        "symfony/security-csrf": "^6.4 || ^7.0 || ^8.0"
+        "symfony/security-csrf": "^6.4 || ^7.0 || ^8.0",
+        "jms/serializer-bundle": "^5.0",
+        "symfony/serializer": "^6.4 || ^7.0 || ^8.0"
     },
     "autoload-dev": {
         "psr-4": {

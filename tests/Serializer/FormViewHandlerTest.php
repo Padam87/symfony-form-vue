@@ -5,6 +5,7 @@ namespace Padam87\SymfonyFormVueBundle\Tests\Serializer;
 use JMS\Serializer\Handler\HandlerRegistryInterface;
 use JMS\Serializer\SerializationContext;
 use JMS\Serializer\SerializerBuilder;
+use Padam87\SymfonyFormVueBundle\Serializer\FormViewConverter;
 use Padam87\SymfonyFormVueBundle\Serializer\FormViewHandler;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
@@ -59,7 +60,7 @@ class FormViewHandlerTest extends TestCase
         $this->assertArrayNotHasKey('cache_key', $data['vars']);
         $this->assertArrayHasKey('block_prefixes', $data['vars']);
 
-        $data = $this->serialize($this->form(), new FormViewHandler(['block_prefixes']));
+        $data = $this->serialize($this->form(), new FormViewHandler(new FormViewConverter(['block_prefixes'])));
 
         $this->assertArrayNotHasKey('block_prefixes', $data['vars']);
     }
@@ -76,7 +77,7 @@ class FormViewHandlerTest extends TestCase
 
     public function testKeyedChoices(): void
     {
-        $choices = $this->serialize($this->form(), new FormViewHandler(choicesAsList: false))['children']['kind']['vars']['choices'];
+        $choices = $this->serialize($this->form(), new FormViewHandler(new FormViewConverter(choicesAsList: false)))['children']['kind']['vars']['choices'];
 
         $this->assertArrayHasKey('Group', $choices);
     }
@@ -144,7 +145,7 @@ class FormViewHandlerTest extends TestCase
 
     public function testCompoundData(): void
     {
-        $data = $this->serialize($this->compoundForm(), new FormViewHandler(compoundData: true));
+        $data = $this->serialize($this->compoundForm(), new FormViewHandler(new FormViewConverter(compoundData: true)));
 
         $this->assertSame('hidden', $data['vars']['data']['secret']);
     }

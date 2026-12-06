@@ -3,14 +3,16 @@
 namespace Padam87\SymfonyFormVueBundle\Tests\DependencyInjection;
 
 use Padam87\SymfonyFormVueBundle\DependencyInjection\Padam87SymfonyFormVueExtension;
+use Padam87\SymfonyFormVueBundle\Http\FormResponder;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 
 class Padam87SymfonyFormVueExtensionTest extends TestCase
 {
-    private function load(array $config = []): ContainerBuilder
+    private function load(array $config = [], array $bundles = []): ContainerBuilder
     {
         $container = new ContainerBuilder();
+        $container->setParameter('kernel.bundles', $bundles);
         (new Padam87SymfonyFormVueExtension())->load([$config], $container);
 
         return $container;
@@ -20,11 +22,19 @@ class Padam87SymfonyFormVueExtensionTest extends TestCase
     {
         $container = $this->load();
 
-        $handler = $container->getDefinition('padam87_symfony_form_vue.serializer.form_view_handler');
-        $this->assertTrue($handler->hasTag('jms_serializer.subscribing_handler'));
-        $this->assertSame(['form', 'cache_key'], $handler->getArgument('$excludedVars'));
-        $this->assertTrue($handler->getArgument('$choicesAsList'));
-        $this->assertFalse($handler->getArgument('$compoundData'));
+        $this->assertTrue($container->getDefinition('padam87_symfony_form_vue.serializer.form_view_handler')->hasTag('jms_serializer.subscribing_handler'));
+        $this->assertTrue($container->getDefinition('padam87_symfony_form_vue.serializer.form_view_normalizer')->hasTag('serializer.normalizer'));
+
+        $converter = $container->getDefinition('padam87_symfony_form_vue.serializer.form_view_converter');
+        $this->assertSame(['form', 'cache_key'], $converter->getArgument('$excludedVars'));
+        $this->assertTrue($converter->getArgument('$choicesAsList'));
+        $this->assertFalse($converter->getArgument('$compoundData'));
+        $this->assertFalse($converter->getArgument('$serverSideTranslation'));
+        $this->assertSame('translator', (string) $converter->getArgument('$translator'));
+
+        // without JMSSerializerBundle the responder uses the Symfony Serializer
+        $this->assertSame('serializer', (string) $container->getDefinition('padam87_symfony_form_vue.http.form_responder')->getArgument('$serializer'));
+        $this->assertTrue($container->hasAlias(FormResponder::class));
 
         $this->assertTrue($container->hasDefinition('padam87_symfony_form_vue.form.label_format_extension'));
         $this->assertTrue($container->getDefinition('padam87_symfony_form_vue.form.vue_component_extension')->hasTag('form.type_extension'));
@@ -37,18 +47,29 @@ class Padam87SymfonyFormVueExtensionTest extends TestCase
             'excluded_vars' => ['form'],
             'choices_as_list' => false,
             'compound_data' => true,
+            'server_side_translation' => true,
+            'serializer' => 'symfony',
             'resolve_labels' => false,
             'translation_extractor' => ['excluded_types' => ['App\Form\FooType']],
         ]);
 
-        $handler = $container->getDefinition('padam87_symfony_form_vue.serializer.form_view_handler');
-        $this->assertSame(['form'], $handler->getArgument('$excludedVars'));
-        $this->assertFalse($handler->getArgument('$choicesAsList'));
-        $this->assertTrue($handler->getArgument('$compoundData'));
+        $converter = $container->getDefinition('padam87_symfony_form_vue.serializer.form_view_converter');
+        $this->assertSame(['form'], $converter->getArgument('$excludedVars'));
+        $this->assertFalse($converter->getArgument('$choicesAsList'));
+        $this->assertTrue($converter->getArgument('$compoundData'));
+        $this->assertTrue($converter->getArgument('$serverSideTranslation'));
+        $this->assertSame('serializer', (string) $container->getDefinition('padam87_symfony_form_vue.http.form_responder')->getArgument('$serializer'));
         $this->assertFalse($container->hasDefinition('padam87_symfony_form_vue.form.label_format_extension'));
 
         $extractor = $container->getDefinition('padam87_symfony_form_vue.translation.form_view_extractor');
         $this->assertTrue($extractor->hasTag('translation.extractor'));
         $this->assertSame(['App\Form\FooType'], $extractor->getArgument(2));
+    }
+
+    public function testJmsResponder(): void
+    {
+        $container = $this->load([], ['JMSSerializerBundle' => 'JMS\SerializerBundle\JMSSerializerBundle']);
+
+        $this->assertSame('jms_serializer', (string) $container->getDefinition('padam87_symfony_form_vue.http.form_responder')->getArgument('$serializer'));
     }
 }

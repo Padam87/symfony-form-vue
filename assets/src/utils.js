@@ -51,8 +51,14 @@ export function hasFieldsModel(form) {
  * Translates a text of a form (label, help, choice) with the translation domain of the form (false: not translated).
  *
  * trans is the translator function (id, parameters, domain), or an object with a trans function (eg. $filters).
+ * The text may be a translatable ({message, parameters, domain}, see FormViewConverter of the bundle).
  */
 export function translate(trans, text, domain, parameters = null) {
+    // a translatable (TranslatableMessage): its own message, parameters and domain (false: translated by the server)
+    if (text !== null && typeof text === 'object' && 'message' in text) {
+        return translate(trans, text.message, text.domain === false ? false : (text.domain ?? null), text.parameters);
+    }
+
     if (text == null || text === '' || domain === false) {
         return text;
     }

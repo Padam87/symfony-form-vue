@@ -21,10 +21,21 @@ class Padam87SymfonyFormVueExtension extends Extension
         $loader = new PhpFileLoader($container, new FileLocator(\dirname(__DIR__, 2).'/config'));
         $loader->load('services.php');
 
-        $container->getDefinition('padam87_symfony_form_vue.serializer.form_view_handler')
+        $container->getDefinition('padam87_symfony_form_vue.serializer.form_view_converter')
             ->setArgument('$excludedVars', $config['excluded_vars'])
             ->setArgument('$choicesAsList', $config['choices_as_list'])
-            ->setArgument('$compoundData', $config['compound_data']);
+            ->setArgument('$compoundData', $config['compound_data'])
+            ->setArgument('$serverSideTranslation', $config['server_side_translation']);
+
+        $serializer = $config['serializer'];
+
+        if ('auto' === $serializer) {
+            $bundles = $container->hasParameter('kernel.bundles') ? $container->getParameter('kernel.bundles') : [];
+            $serializer = \in_array('JMS\\SerializerBundle\\JMSSerializerBundle', $bundles, true) ? 'jms' : 'symfony';
+        }
+
+        $container->getDefinition('padam87_symfony_form_vue.http.form_responder')
+            ->setArgument('$serializer', new Reference('jms' === $serializer ? 'jms_serializer' : 'serializer'));
 
         if ($config['translation_extractor']['enabled']) {
             if (!interface_exists(ExtractorInterface::class)) {
