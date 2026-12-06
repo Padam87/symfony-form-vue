@@ -1,0 +1,46 @@
+<?php
+
+namespace Padam87\SymfonyFormVueBundle\DependencyInjection;
+
+use Padam87\SymfonyFormVueBundle\Translation\FormViewExtractor;
+use Symfony\Component\Config\FileLocator;
+use Symfony\Component\DependencyInjection\Argument\TaggedIteratorArgument;
+use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\DependencyInjection\Extension\Extension;
+use Symfony\Component\DependencyInjection\Exception\LogicException;
+use Symfony\Component\DependencyInjection\Loader\PhpFileLoader;
+use Symfony\Component\DependencyInjection\Reference;
+use Symfony\Component\Translation\Extractor\ExtractorInterface;
+
+class Padam87SymfonyFormVueExtension extends Extension
+{
+    public function load(array $configs, ContainerBuilder $container): void
+    {
+        $config = $this->processConfiguration(new Configuration(), $configs);
+
+        $loader = new PhpFileLoader($container, new FileLocator(\dirname(__DIR__, 2).'/config'));
+        $loader->load('services.php');
+
+        $container->getDefinition('padam87_symfony_form_vue.serializer.form_view_handler')
+            ->setArgument('$excludedVars', $config['excluded_vars'])
+            ->setArgument('$choicesAsList', $config['choices_as_list']);
+
+        if ($config['translation_extractor']['enabled']) {
+            if (!interface_exists(ExtractorInterface::class)) {
+                throw new LogicException('The translation extractor needs symfony/translation (composer require symfony/translation).');
+            }
+
+            $container->register('padam87_symfony_form_vue.translation.form_view_extractor', FormViewExtractor::class)
+                ->setArguments([
+                    new TaggedIteratorArgument('form.type'),
+                    new Reference('form.factory'),
+                    $config['translation_extractor']['excluded_types'],
+                ])
+                ->addTag('translation.extractor', ['alias' => 'symfony_form_vue']);
+        }
+
+        if (!$config['resolve_labels']) {
+            $container->removeDefinition('padam87_symfony_form_vue.form.label_format_extension');
+        }
+    }
+}

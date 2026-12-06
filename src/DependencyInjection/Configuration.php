@@ -1,0 +1,44 @@
+<?php
+
+namespace Padam87\SymfonyFormVueBundle\DependencyInjection;
+
+use Symfony\Component\Config\Definition\Builder\TreeBuilder;
+use Symfony\Component\Config\Definition\ConfigurationInterface;
+
+class Configuration implements ConfigurationInterface
+{
+    public function getConfigTreeBuilder(): TreeBuilder
+    {
+        $treeBuilder = new TreeBuilder('padam87_symfony_form_vue');
+
+        $treeBuilder->getRootNode()
+            ->children()
+                ->arrayNode('excluded_vars')
+                    ->info('Form view vars not serialized (not used by the Vue components).')
+                    ->scalarPrototype()->end()
+                    ->defaultValue(['form', 'cache_key'])
+                ->end()
+                ->booleanNode('choices_as_list')
+                    ->info('Serialize the choices as lists (keyed objects are reordered by javascript: integer keys first).')
+                    ->defaultTrue()
+                ->end()
+                ->booleanNode('resolve_labels')
+                    ->info('Resolve the labels of the fields without a label: their label_format or humanized name (done by the form theme in twig).')
+                    ->defaultTrue()
+                ->end()
+                ->arrayNode('translation_extractor')
+                    ->info('Extract the labels of the form types (translation:extract), needs symfony/translation.')
+                    ->canBeEnabled()
+                    ->children()
+                        ->arrayNode('excluded_types')
+                            ->info('Form types (class names) not extracted, eg. types that can not be created without data.')
+                            ->scalarPrototype()->end()
+                        ->end()
+                    ->end()
+                ->end()
+            ->end()
+        ;
+
+        return $treeBuilder;
+    }
+}
