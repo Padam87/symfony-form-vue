@@ -1,0 +1,13 @@
+{
+    "d_single": "2025-05-05",
+    "d_choice": {"year": "2024", "month": "2", "day": "1"},
+    "d_text": {"year": "2024", "month": "3", "day": "5"},
+    "t_string": "13:45:00",
+    "t_choice": {"hour": "8", "minute": "5", "second": "0"},
+    "t_text": {"hour": "22", "minute": "30"},
+    "dt_single": "2024-01-15T10:00",
+    "dt_parts": {"date": {"year": "2025", "month": "1", "day": "1"}, "time": "09:00"},
+    "pref": "c",
+    "pref_multi": ["c"],
+    "pref_group": "y"
+}

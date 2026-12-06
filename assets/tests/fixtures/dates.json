@@ -1,0 +1,2964 @@
+{
+    "vars": {
+        "attr": [],
+        "id": "f",
+        "form_id": null,
+        "name": "f",
+        "full_name": "f",
+        "disabled": false,
+        "label": "F",
+        "label_format": null,
+        "label_html": false,
+        "multipart": false,
+        "block_prefixes": [
+            "form",
+            "_f"
+        ],
+        "unique_block_prefix": "_f",
+        "row_attr": [],
+        "translation_domain": null,
+        "label_translation_parameters": [],
+        "attr_translation_parameters": [],
+        "priority": 0,
+        "errors": {
+            "errors": []
+        },
+        "valid": true,
+        "required": true,
+        "label_attr": [],
+        "help": null,
+        "help_attr": [],
+        "help_html": false,
+        "help_translation_parameters": [],
+        "compound": true,
+        "method": "POST",
+        "action": "",
+        "submitted": false
+    },
+    "children": {
+        "d_single": {
+            "vars": {
+                "value": "2024-01-31",
+                "attr": [],
+                "id": "f_d_single",
+                "form_id": null,
+                "name": "d_single",
+                "full_name": "f[d_single]",
+                "disabled": false,
+                "label": "D single",
+                "label_format": null,
+                "label_html": false,
+                "multipart": false,
+                "block_prefixes": [
+                    "form",
+                    "date",
+                    "_f_d_single"
+                ],
+                "unique_block_prefix": "_f_d_single",
+                "row_attr": [],
+                "translation_domain": null,
+                "label_translation_parameters": [],
+                "attr_translation_parameters": [],
+                "priority": 0,
+                "errors": {
+                    "errors": []
+                },
+                "valid": true,
+                "data": "2024-01-31T00:00:00+00:00",
+                "required": true,
+                "label_attr": [],
+                "help": null,
+                "help_attr": [],
+                "help_html": false,
+                "help_translation_parameters": [],
+                "compound": false,
+                "method": "POST",
+                "action": "",
+                "submitted": false,
+                "widget": "single_text",
+                "type": "date"
+            },
+            "children": []
+        },
+        "d_choice": {
+            "vars": {
+                "attr": [],
+                "id": "f_d_choice",
+                "form_id": null,
+                "name": "d_choice",
+                "full_name": "f[d_choice]",
+                "disabled": false,
+                "label": "D choice",
+                "label_format": null,
+                "label_html": false,
+                "multipart": false,
+                "block_prefixes": [
+                    "form",
+                    "date",
+                    "_f_d_choice"
+                ],
+                "unique_block_prefix": "_f_d_choice",
+                "row_attr": [],
+                "translation_domain": null,
+                "label_translation_parameters": [],
+                "attr_translation_parameters": [],
+                "priority": 0,
+                "errors": {
+                    "errors": []
+                },
+                "valid": true,
+                "required": true,
+                "label_attr": [],
+                "help": null,
+                "help_attr": [],
+                "help_html": false,
+                "help_translation_parameters": [],
+                "compound": true,
+                "method": "POST",
+                "action": "",
+                "submitted": false,
+                "widget": "choice",
+                "date_pattern": "{{ month }}{{ day }}{{ year }}"
+            },
+            "children": {
+                "year": {
+                    "vars": {
+                        "value": "2024",
+                        "attr": [],
+                        "id": "f_d_choice_year",
+                        "form_id": null,
+                        "name": "year",
+                        "full_name": "f[d_choice][year]",
+                        "disabled": false,
+                        "label": "Year",
+                        "label_format": null,
+                        "label_html": false,
+                        "multipart": false,
+                        "block_prefixes": [
+                            "form",
+                            "choice",
+                            "_f_d_choice_year"
+                        ],
+                        "unique_block_prefix": "_f_d_choice_year",
+                        "row_attr": [],
+                        "translation_domain": null,
+                        "label_translation_parameters": [],
+                        "attr_translation_parameters": [],
+                        "priority": 0,
+                        "errors": {
+                            "errors": []
+                        },
+                        "valid": true,
+                        "data": "2024",
+                        "required": true,
+                        "label_attr": [],
+                        "help": null,
+                        "help_attr": [],
+                        "help_html": false,
+                        "help_translation_parameters": [],
+                        "compound": false,
+                        "method": "POST",
+                        "action": "",
+                        "submitted": false,
+                        "multiple": false,
+                        "expanded": false,
+                        "preferred_choices": [],
+                        "choices": [
+                            {
+                                "value": "2020",
+                                "label": "2020",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "2021",
+                                "label": "2021",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "2022",
+                                "label": "2022",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "2023",
+                                "label": "2023",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "2024",
+                                "label": "2024",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "2025",
+                                "label": "2025",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "2026",
+                                "label": "2026",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "2027",
+                                "label": "2027",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "2028",
+                                "label": "2028",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "2029",
+                                "label": "2029",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "2030",
+                                "label": "2030",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            }
+                        ],
+                        "separator": "-------------------",
+                        "separator_html": false,
+                        "placeholder": null,
+                        "placeholder_attr": [],
+                        "choice_translation_domain": false,
+                        "choice_translation_parameters": [],
+                        "is_selected": [],
+                        "placeholder_in_choices": false,
+                        "duplicate_preferred_choices": true
+                    },
+                    "children": []
+                },
+                "month": {
+                    "vars": {
+                        "value": "2",
+                        "attr": [],
+                        "id": "f_d_choice_month",
+                        "form_id": null,
+                        "name": "month",
+                        "full_name": "f[d_choice][month]",
+                        "disabled": false,
+                        "label": "Month",
+                        "label_format": null,
+                        "label_html": false,
+                        "multipart": false,
+                        "block_prefixes": [
+                            "form",
+                            "choice",
+                            "_f_d_choice_month"
+                        ],
+                        "unique_block_prefix": "_f_d_choice_month",
+                        "row_attr": [],
+                        "translation_domain": null,
+                        "label_translation_parameters": [],
+                        "attr_translation_parameters": [],
+                        "priority": 0,
+                        "errors": {
+                            "errors": []
+                        },
+                        "valid": true,
+                        "data": "2",
+                        "required": true,
+                        "label_attr": [],
+                        "help": null,
+                        "help_attr": [],
+                        "help_html": false,
+                        "help_translation_parameters": [],
+                        "compound": false,
+                        "method": "POST",
+                        "action": "",
+                        "submitted": false,
+                        "multiple": false,
+                        "expanded": false,
+                        "preferred_choices": [],
+                        "choices": [
+                            {
+                                "value": "1",
+                                "label": "Jan",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "2",
+                                "label": "Feb",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "3",
+                                "label": "Mar",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "4",
+                                "label": "Apr",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "5",
+                                "label": "May",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "6",
+                                "label": "Jun",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "7",
+                                "label": "Jul",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "8",
+                                "label": "Aug",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "9",
+                                "label": "Sep",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "10",
+                                "label": "Oct",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "11",
+                                "label": "Nov",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "12",
+                                "label": "Dec",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            }
+                        ],
+                        "separator": "-------------------",
+                        "separator_html": false,
+                        "placeholder": null,
+                        "placeholder_attr": [],
+                        "choice_translation_domain": false,
+                        "choice_translation_parameters": [],
+                        "is_selected": [],
+                        "placeholder_in_choices": false,
+                        "duplicate_preferred_choices": true
+                    },
+                    "children": []
+                },
+                "day": {
+                    "vars": {
+                        "value": "29",
+                        "attr": [],
+                        "id": "f_d_choice_day",
+                        "form_id": null,
+                        "name": "day",
+                        "full_name": "f[d_choice][day]",
+                        "disabled": false,
+                        "label": "Day",
+                        "label_format": null,
+                        "label_html": false,
+                        "multipart": false,
+                        "block_prefixes": [
+                            "form",
+                            "choice",
+                            "_f_d_choice_day"
+                        ],
+                        "unique_block_prefix": "_f_d_choice_day",
+                        "row_attr": [],
+                        "translation_domain": null,
+                        "label_translation_parameters": [],
+                        "attr_translation_parameters": [],
+                        "priority": 0,
+                        "errors": {
+                            "errors": []
+                        },
+                        "valid": true,
+                        "data": "29",
+                        "required": true,
+                        "label_attr": [],
+                        "help": null,
+                        "help_attr": [],
+                        "help_html": false,
+                        "help_translation_parameters": [],
+                        "compound": false,
+                        "method": "POST",
+                        "action": "",
+                        "submitted": false,
+                        "multiple": false,
+                        "expanded": false,
+                        "preferred_choices": [],
+                        "choices": [
+                            {
+                                "value": "1",
+                                "label": "1",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "2",
+                                "label": "2",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "3",
+                                "label": "3",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "4",
+                                "label": "4",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "5",
+                                "label": "5",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "6",
+                                "label": "6",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "7",
+                                "label": "7",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "8",
+                                "label": "8",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "9",
+                                "label": "9",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "10",
+                                "label": "10",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "11",
+                                "label": "11",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "12",
+                                "label": "12",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "13",
+                                "label": "13",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "14",
+                                "label": "14",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "15",
+                                "label": "15",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "16",
+                                "label": "16",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "17",
+                                "label": "17",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "18",
+                                "label": "18",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "19",
+                                "label": "19",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "20",
+                                "label": "20",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "21",
+                                "label": "21",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "22",
+                                "label": "22",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "23",
+                                "label": "23",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "24",
+                                "label": "24",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "25",
+                                "label": "25",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "26",
+                                "label": "26",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "27",
+                                "label": "27",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "28",
+                                "label": "28",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "29",
+                                "label": "29",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "30",
+                                "label": "30",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "31",
+                                "label": "31",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            }
+                        ],
+                        "separator": "-------------------",
+                        "separator_html": false,
+                        "placeholder": null,
+                        "placeholder_attr": [],
+                        "choice_translation_domain": false,
+                        "choice_translation_parameters": [],
+                        "is_selected": [],
+                        "placeholder_in_choices": false,
+                        "duplicate_preferred_choices": true
+                    },
+                    "children": []
+                }
+            }
+        },
+        "d_text": {
+            "vars": {
+                "attr": [],
+                "id": "f_d_text",
+                "form_id": null,
+                "name": "d_text",
+                "full_name": "f[d_text]",
+                "disabled": false,
+                "label": "D text",
+                "label_format": null,
+                "label_html": false,
+                "multipart": false,
+                "block_prefixes": [
+                    "form",
+                    "date",
+                    "_f_d_text"
+                ],
+                "unique_block_prefix": "_f_d_text",
+                "row_attr": [],
+                "translation_domain": null,
+                "label_translation_parameters": [],
+                "attr_translation_parameters": [],
+                "priority": 0,
+                "errors": {
+                    "errors": []
+                },
+                "valid": true,
+                "required": true,
+                "label_attr": [],
+                "help": null,
+                "help_attr": [],
+                "help_html": false,
+                "help_translation_parameters": [],
+                "compound": true,
+                "method": "POST",
+                "action": "",
+                "submitted": false,
+                "widget": "text",
+                "date_pattern": "{{ year }}.{{ month }}.{{ day }}"
+            },
+            "children": {
+                "year": {
+                    "vars": {
+                        "value": "2024",
+                        "attr": [],
+                        "id": "f_d_text_year",
+                        "form_id": null,
+                        "name": "year",
+                        "full_name": "f[d_text][year]",
+                        "disabled": false,
+                        "label": "Year",
+                        "label_format": null,
+                        "label_html": false,
+                        "multipart": false,
+                        "block_prefixes": [
+                            "form",
+                            "text",
+                            "_f_d_text_year"
+                        ],
+                        "unique_block_prefix": "_f_d_text_year",
+                        "row_attr": [],
+                        "translation_domain": null,
+                        "label_translation_parameters": [],
+                        "attr_translation_parameters": [],
+                        "priority": 0,
+                        "errors": {
+                            "errors": []
+                        },
+                        "valid": true,
+                        "data": "2024",
+                        "required": true,
+                        "label_attr": [],
+                        "help": null,
+                        "help_attr": [],
+                        "help_html": false,
+                        "help_translation_parameters": [],
+                        "compound": false,
+                        "method": "POST",
+                        "action": "",
+                        "submitted": false
+                    },
+                    "children": []
+                },
+                "month": {
+                    "vars": {
+                        "value": "3",
+                        "attr": [],
+                        "id": "f_d_text_month",
+                        "form_id": null,
+                        "name": "month",
+                        "full_name": "f[d_text][month]",
+                        "disabled": false,
+                        "label": "Month",
+                        "label_format": null,
+                        "label_html": false,
+                        "multipart": false,
+                        "block_prefixes": [
+                            "form",
+                            "text",
+                            "_f_d_text_month"
+                        ],
+                        "unique_block_prefix": "_f_d_text_month",
+                        "row_attr": [],
+                        "translation_domain": null,
+                        "label_translation_parameters": [],
+                        "attr_translation_parameters": [],
+                        "priority": 0,
+                        "errors": {
+                            "errors": []
+                        },
+                        "valid": true,
+                        "data": "3",
+                        "required": true,
+                        "label_attr": [],
+                        "help": null,
+                        "help_attr": [],
+                        "help_html": false,
+                        "help_translation_parameters": [],
+                        "compound": false,
+                        "method": "POST",
+                        "action": "",
+                        "submitted": false
+                    },
+                    "children": []
+                },
+                "day": {
+                    "vars": {
+                        "value": "5",
+                        "attr": [],
+                        "id": "f_d_text_day",
+                        "form_id": null,
+                        "name": "day",
+                        "full_name": "f[d_text][day]",
+                        "disabled": false,
+                        "label": "Day",
+                        "label_format": null,
+                        "label_html": false,
+                        "multipart": false,
+                        "block_prefixes": [
+                            "form",
+                            "text",
+                            "_f_d_text_day"
+                        ],
+                        "unique_block_prefix": "_f_d_text_day",
+                        "row_attr": [],
+                        "translation_domain": null,
+                        "label_translation_parameters": [],
+                        "attr_translation_parameters": [],
+                        "priority": 0,
+                        "errors": {
+                            "errors": []
+                        },
+                        "valid": true,
+                        "data": "5",
+                        "required": true,
+                        "label_attr": [],
+                        "help": null,
+                        "help_attr": [],
+                        "help_html": false,
+                        "help_translation_parameters": [],
+                        "compound": false,
+                        "method": "POST",
+                        "action": "",
+                        "submitted": false
+                    },
+                    "children": []
+                }
+            }
+        },
+        "t_string": {
+            "vars": {
+                "value": "13:45:00",
+                "attr": {
+                    "step": 1
+                },
+                "id": "f_t_string",
+                "form_id": null,
+                "name": "t_string",
+                "full_name": "f[t_string]",
+                "disabled": false,
+                "label": "T string",
+                "label_format": null,
+                "label_html": false,
+                "multipart": false,
+                "block_prefixes": [
+                    "form",
+                    "time",
+                    "_f_t_string"
+                ],
+                "unique_block_prefix": "_f_t_string",
+                "row_attr": [],
+                "translation_domain": null,
+                "label_translation_parameters": [],
+                "attr_translation_parameters": [],
+                "priority": 0,
+                "errors": {
+                    "errors": []
+                },
+                "valid": true,
+                "data": "1970-01-01T13:45:00+01:00",
+                "required": true,
+                "label_attr": [],
+                "help": null,
+                "help_attr": [],
+                "help_html": false,
+                "help_translation_parameters": [],
+                "compound": false,
+                "method": "POST",
+                "action": "",
+                "submitted": false,
+                "widget": "single_text",
+                "with_minutes": true,
+                "with_seconds": true,
+                "type": "time"
+            },
+            "children": []
+        },
+        "t_choice": {
+            "vars": {
+                "attr": [],
+                "id": "f_t_choice",
+                "form_id": null,
+                "name": "t_choice",
+                "full_name": "f[t_choice]",
+                "disabled": false,
+                "label": "T choice",
+                "label_format": null,
+                "label_html": false,
+                "multipart": false,
+                "block_prefixes": [
+                    "form",
+                    "time",
+                    "_f_t_choice"
+                ],
+                "unique_block_prefix": "_f_t_choice",
+                "row_attr": [],
+                "translation_domain": null,
+                "label_translation_parameters": [],
+                "attr_translation_parameters": [],
+                "priority": 0,
+                "errors": {
+                    "errors": []
+                },
+                "valid": true,
+                "required": true,
+                "label_attr": [],
+                "help": null,
+                "help_attr": [],
+                "help_html": false,
+                "help_translation_parameters": [],
+                "compound": true,
+                "method": "POST",
+                "action": "",
+                "submitted": false,
+                "widget": "choice",
+                "with_minutes": true,
+                "with_seconds": true
+            },
+            "children": {
+                "hour": {
+                    "vars": {
+                        "value": "8",
+                        "attr": [],
+                        "id": "f_t_choice_hour",
+                        "form_id": null,
+                        "name": "hour",
+                        "full_name": "f[t_choice][hour]",
+                        "disabled": false,
+                        "label": "Hour",
+                        "label_format": null,
+                        "label_html": false,
+                        "multipart": false,
+                        "block_prefixes": [
+                            "form",
+                            "choice",
+                            "_f_t_choice_hour"
+                        ],
+                        "unique_block_prefix": "_f_t_choice_hour",
+                        "row_attr": [],
+                        "translation_domain": null,
+                        "label_translation_parameters": [],
+                        "attr_translation_parameters": [],
+                        "priority": 0,
+                        "errors": {
+                            "errors": []
+                        },
+                        "valid": true,
+                        "data": "8",
+                        "required": true,
+                        "label_attr": [],
+                        "help": null,
+                        "help_attr": [],
+                        "help_html": false,
+                        "help_translation_parameters": [],
+                        "compound": false,
+                        "method": "POST",
+                        "action": "",
+                        "submitted": false,
+                        "multiple": false,
+                        "expanded": false,
+                        "preferred_choices": [],
+                        "choices": [
+                            {
+                                "value": "0",
+                                "label": "00",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "1",
+                                "label": "01",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "2",
+                                "label": "02",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "3",
+                                "label": "03",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "4",
+                                "label": "04",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "5",
+                                "label": "05",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "6",
+                                "label": "06",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "7",
+                                "label": "07",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "8",
+                                "label": "08",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "9",
+                                "label": "09",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "10",
+                                "label": "10",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "11",
+                                "label": "11",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "12",
+                                "label": "12",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "13",
+                                "label": "13",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "14",
+                                "label": "14",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "15",
+                                "label": "15",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "16",
+                                "label": "16",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "17",
+                                "label": "17",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "18",
+                                "label": "18",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "19",
+                                "label": "19",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "20",
+                                "label": "20",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "21",
+                                "label": "21",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "22",
+                                "label": "22",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "23",
+                                "label": "23",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            }
+                        ],
+                        "separator": "-------------------",
+                        "separator_html": false,
+                        "placeholder": null,
+                        "placeholder_attr": [],
+                        "choice_translation_domain": false,
+                        "choice_translation_parameters": [],
+                        "is_selected": [],
+                        "placeholder_in_choices": false,
+                        "duplicate_preferred_choices": true
+                    },
+                    "children": []
+                },
+                "minute": {
+                    "vars": {
+                        "value": "5",
+                        "attr": [],
+                        "id": "f_t_choice_minute",
+                        "form_id": null,
+                        "name": "minute",
+                        "full_name": "f[t_choice][minute]",
+                        "disabled": false,
+                        "label": "Minute",
+                        "label_format": null,
+                        "label_html": false,
+                        "multipart": false,
+                        "block_prefixes": [
+                            "form",
+                            "choice",
+                            "_f_t_choice_minute"
+                        ],
+                        "unique_block_prefix": "_f_t_choice_minute",
+                        "row_attr": [],
+                        "translation_domain": null,
+                        "label_translation_parameters": [],
+                        "attr_translation_parameters": [],
+                        "priority": 0,
+                        "errors": {
+                            "errors": []
+                        },
+                        "valid": true,
+                        "data": "5",
+                        "required": true,
+                        "label_attr": [],
+                        "help": null,
+                        "help_attr": [],
+                        "help_html": false,
+                        "help_translation_parameters": [],
+                        "compound": false,
+                        "method": "POST",
+                        "action": "",
+                        "submitted": false,
+                        "multiple": false,
+                        "expanded": false,
+                        "preferred_choices": [],
+                        "choices": [
+                            {
+                                "value": "0",
+                                "label": "00",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "1",
+                                "label": "01",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "2",
+                                "label": "02",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "3",
+                                "label": "03",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "4",
+                                "label": "04",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "5",
+                                "label": "05",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "6",
+                                "label": "06",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "7",
+                                "label": "07",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "8",
+                                "label": "08",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "9",
+                                "label": "09",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "10",
+                                "label": "10",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "11",
+                                "label": "11",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "12",
+                                "label": "12",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "13",
+                                "label": "13",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "14",
+                                "label": "14",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "15",
+                                "label": "15",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "16",
+                                "label": "16",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "17",
+                                "label": "17",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "18",
+                                "label": "18",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "19",
+                                "label": "19",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "20",
+                                "label": "20",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "21",
+                                "label": "21",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "22",
+                                "label": "22",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "23",
+                                "label": "23",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "24",
+                                "label": "24",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "25",
+                                "label": "25",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "26",
+                                "label": "26",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "27",
+                                "label": "27",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "28",
+                                "label": "28",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "29",
+                                "label": "29",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "30",
+                                "label": "30",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "31",
+                                "label": "31",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "32",
+                                "label": "32",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "33",
+                                "label": "33",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "34",
+                                "label": "34",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "35",
+                                "label": "35",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "36",
+                                "label": "36",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "37",
+                                "label": "37",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "38",
+                                "label": "38",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "39",
+                                "label": "39",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "40",
+                                "label": "40",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "41",
+                                "label": "41",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "42",
+                                "label": "42",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "43",
+                                "label": "43",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "44",
+                                "label": "44",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "45",
+                                "label": "45",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "46",
+                                "label": "46",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "47",
+                                "label": "47",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "48",
+                                "label": "48",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "49",
+                                "label": "49",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "50",
+                                "label": "50",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "51",
+                                "label": "51",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "52",
+                                "label": "52",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "53",
+                                "label": "53",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "54",
+                                "label": "54",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "55",
+                                "label": "55",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "56",
+                                "label": "56",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "57",
+                                "label": "57",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "58",
+                                "label": "58",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "59",
+                                "label": "59",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            }
+                        ],
+                        "separator": "-------------------",
+                        "separator_html": false,
+                        "placeholder": null,
+                        "placeholder_attr": [],
+                        "choice_translation_domain": false,
+                        "choice_translation_parameters": [],
+                        "is_selected": [],
+                        "placeholder_in_choices": false,
+                        "duplicate_preferred_choices": true
+                    },
+                    "children": []
+                },
+                "second": {
+                    "vars": {
+                        "value": "9",
+                        "attr": [],
+                        "id": "f_t_choice_second",
+                        "form_id": null,
+                        "name": "second",
+                        "full_name": "f[t_choice][second]",
+                        "disabled": false,
+                        "label": "Second",
+                        "label_format": null,
+                        "label_html": false,
+                        "multipart": false,
+                        "block_prefixes": [
+                            "form",
+                            "choice",
+                            "_f_t_choice_second"
+                        ],
+                        "unique_block_prefix": "_f_t_choice_second",
+                        "row_attr": [],
+                        "translation_domain": null,
+                        "label_translation_parameters": [],
+                        "attr_translation_parameters": [],
+                        "priority": 0,
+                        "errors": {
+                            "errors": []
+                        },
+                        "valid": true,
+                        "data": "9",
+                        "required": true,
+                        "label_attr": [],
+                        "help": null,
+                        "help_attr": [],
+                        "help_html": false,
+                        "help_translation_parameters": [],
+                        "compound": false,
+                        "method": "POST",
+                        "action": "",
+                        "submitted": false,
+                        "multiple": false,
+                        "expanded": false,
+                        "preferred_choices": [],
+                        "choices": [
+                            {
+                                "value": "0",
+                                "label": "00",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "1",
+                                "label": "01",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "2",
+                                "label": "02",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "3",
+                                "label": "03",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "4",
+                                "label": "04",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "5",
+                                "label": "05",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "6",
+                                "label": "06",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "7",
+                                "label": "07",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "8",
+                                "label": "08",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "9",
+                                "label": "09",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "10",
+                                "label": "10",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "11",
+                                "label": "11",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "12",
+                                "label": "12",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "13",
+                                "label": "13",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "14",
+                                "label": "14",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "15",
+                                "label": "15",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "16",
+                                "label": "16",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "17",
+                                "label": "17",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "18",
+                                "label": "18",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "19",
+                                "label": "19",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "20",
+                                "label": "20",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "21",
+                                "label": "21",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "22",
+                                "label": "22",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "23",
+                                "label": "23",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "24",
+                                "label": "24",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "25",
+                                "label": "25",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "26",
+                                "label": "26",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "27",
+                                "label": "27",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "28",
+                                "label": "28",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "29",
+                                "label": "29",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "30",
+                                "label": "30",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "31",
+                                "label": "31",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "32",
+                                "label": "32",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "33",
+                                "label": "33",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "34",
+                                "label": "34",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "35",
+                                "label": "35",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "36",
+                                "label": "36",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "37",
+                                "label": "37",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "38",
+                                "label": "38",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "39",
+                                "label": "39",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "40",
+                                "label": "40",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "41",
+                                "label": "41",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "42",
+                                "label": "42",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "43",
+                                "label": "43",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "44",
+                                "label": "44",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "45",
+                                "label": "45",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "46",
+                                "label": "46",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "47",
+                                "label": "47",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "48",
+                                "label": "48",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "49",
+                                "label": "49",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "50",
+                                "label": "50",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "51",
+                                "label": "51",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "52",
+                                "label": "52",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "53",
+                                "label": "53",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "54",
+                                "label": "54",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "55",
+                                "label": "55",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "56",
+                                "label": "56",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "57",
+                                "label": "57",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "58",
+                                "label": "58",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "59",
+                                "label": "59",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            }
+                        ],
+                        "separator": "-------------------",
+                        "separator_html": false,
+                        "placeholder": null,
+                        "placeholder_attr": [],
+                        "choice_translation_domain": false,
+                        "choice_translation_parameters": [],
+                        "is_selected": [],
+                        "placeholder_in_choices": false,
+                        "duplicate_preferred_choices": true
+                    },
+                    "children": []
+                }
+            }
+        },
+        "t_text": {
+            "vars": {
+                "attr": [],
+                "id": "f_t_text",
+                "form_id": null,
+                "name": "t_text",
+                "full_name": "f[t_text]",
+                "disabled": false,
+                "label": "T text",
+                "label_format": null,
+                "label_html": false,
+                "multipart": false,
+                "block_prefixes": [
+                    "form",
+                    "time",
+                    "_f_t_text"
+                ],
+                "unique_block_prefix": "_f_t_text",
+                "row_attr": [],
+                "translation_domain": null,
+                "label_translation_parameters": [],
+                "attr_translation_parameters": [],
+                "priority": 0,
+                "errors": {
+                    "errors": []
+                },
+                "valid": true,
+                "required": true,
+                "label_attr": [],
+                "help": null,
+                "help_attr": [],
+                "help_html": false,
+                "help_translation_parameters": [],
+                "compound": true,
+                "method": "POST",
+                "action": "",
+                "submitted": false,
+                "widget": "text",
+                "with_minutes": true,
+                "with_seconds": false
+            },
+            "children": {
+                "hour": {
+                    "vars": {
+                        "value": "22",
+                        "attr": [],
+                        "id": "f_t_text_hour",
+                        "form_id": null,
+                        "name": "hour",
+                        "full_name": "f[t_text][hour]",
+                        "disabled": false,
+                        "label": "Hour",
+                        "label_format": null,
+                        "label_html": false,
+                        "multipart": false,
+                        "block_prefixes": [
+                            "form",
+                            "text",
+                            "_f_t_text_hour"
+                        ],
+                        "unique_block_prefix": "_f_t_text_hour",
+                        "row_attr": [],
+                        "translation_domain": null,
+                        "label_translation_parameters": [],
+                        "attr_translation_parameters": [],
+                        "priority": 0,
+                        "errors": {
+                            "errors": []
+                        },
+                        "valid": true,
+                        "data": "22",
+                        "required": true,
+                        "label_attr": [],
+                        "help": null,
+                        "help_attr": [],
+                        "help_html": false,
+                        "help_translation_parameters": [],
+                        "compound": false,
+                        "method": "POST",
+                        "action": "",
+                        "submitted": false
+                    },
+                    "children": []
+                },
+                "minute": {
+                    "vars": {
+                        "value": "30",
+                        "attr": [],
+                        "id": "f_t_text_minute",
+                        "form_id": null,
+                        "name": "minute",
+                        "full_name": "f[t_text][minute]",
+                        "disabled": false,
+                        "label": "Minute",
+                        "label_format": null,
+                        "label_html": false,
+                        "multipart": false,
+                        "block_prefixes": [
+                            "form",
+                            "text",
+                            "_f_t_text_minute"
+                        ],
+                        "unique_block_prefix": "_f_t_text_minute",
+                        "row_attr": [],
+                        "translation_domain": null,
+                        "label_translation_parameters": [],
+                        "attr_translation_parameters": [],
+                        "priority": 0,
+                        "errors": {
+                            "errors": []
+                        },
+                        "valid": true,
+                        "data": "30",
+                        "required": true,
+                        "label_attr": [],
+                        "help": null,
+                        "help_attr": [],
+                        "help_html": false,
+                        "help_translation_parameters": [],
+                        "compound": false,
+                        "method": "POST",
+                        "action": "",
+                        "submitted": false
+                    },
+                    "children": []
+                }
+            }
+        },
+        "dt_single": {
+            "vars": {
+                "value": "2024-07-01T00:15",
+                "attr": [],
+                "id": "f_dt_single",
+                "form_id": null,
+                "name": "dt_single",
+                "full_name": "f[dt_single]",
+                "disabled": false,
+                "label": "Dt single",
+                "label_format": null,
+                "label_html": false,
+                "multipart": false,
+                "block_prefixes": [
+                    "form",
+                    "datetime",
+                    "_f_dt_single"
+                ],
+                "unique_block_prefix": "_f_dt_single",
+                "row_attr": [],
+                "translation_domain": null,
+                "label_translation_parameters": [],
+                "attr_translation_parameters": [],
+                "priority": 0,
+                "errors": {
+                    "errors": []
+                },
+                "valid": true,
+                "data": "2024-06-30T22:15:00+00:00",
+                "required": true,
+                "label_attr": [],
+                "help": null,
+                "help_attr": [],
+                "help_html": false,
+                "help_translation_parameters": [],
+                "compound": false,
+                "method": "POST",
+                "action": "",
+                "submitted": false,
+                "widget": "single_text",
+                "type": "datetime-local"
+            },
+            "children": []
+        },
+        "dt_parts": {
+            "vars": {
+                "attr": [],
+                "id": "f_dt_parts",
+                "form_id": null,
+                "name": "dt_parts",
+                "full_name": "f[dt_parts]",
+                "disabled": false,
+                "label": "Dt parts",
+                "label_format": null,
+                "label_html": false,
+                "multipart": false,
+                "block_prefixes": [
+                    "form",
+                    "datetime",
+                    "_f_dt_parts"
+                ],
+                "unique_block_prefix": "_f_dt_parts",
+                "row_attr": [],
+                "translation_domain": null,
+                "label_translation_parameters": [],
+                "attr_translation_parameters": [],
+                "priority": 0,
+                "errors": {
+                    "errors": []
+                },
+                "valid": true,
+                "required": true,
+                "label_attr": [],
+                "help": null,
+                "help_attr": [],
+                "help_html": false,
+                "help_translation_parameters": [],
+                "compound": true,
+                "method": "POST",
+                "action": "",
+                "submitted": false,
+                "widget": null
+            },
+            "children": {
+                "date": {
+                    "vars": {
+                        "attr": [],
+                        "id": "f_dt_parts_date",
+                        "form_id": null,
+                        "name": "date",
+                        "full_name": "f[dt_parts][date]",
+                        "disabled": false,
+                        "label": "Date",
+                        "label_format": null,
+                        "label_html": false,
+                        "multipart": false,
+                        "block_prefixes": [
+                            "form",
+                            "date",
+                            "_f_dt_parts_date"
+                        ],
+                        "unique_block_prefix": "_f_dt_parts_date",
+                        "row_attr": [],
+                        "translation_domain": null,
+                        "label_translation_parameters": [],
+                        "attr_translation_parameters": [],
+                        "priority": 0,
+                        "errors": {
+                            "errors": []
+                        },
+                        "valid": true,
+                        "required": true,
+                        "label_attr": [],
+                        "help": null,
+                        "help_attr": [],
+                        "help_html": false,
+                        "help_translation_parameters": [],
+                        "compound": true,
+                        "method": "POST",
+                        "action": "",
+                        "submitted": false,
+                        "widget": "choice",
+                        "date_pattern": "{{ month }}{{ day }}{{ year }}"
+                    },
+                    "children": {
+                        "year": {
+                            "vars": {
+                                "value": "2025",
+                                "attr": [],
+                                "id": "f_dt_parts_date_year",
+                                "form_id": null,
+                                "name": "year",
+                                "full_name": "f[dt_parts][date][year]",
+                                "disabled": false,
+                                "label": "Year",
+                                "label_format": null,
+                                "label_html": false,
+                                "multipart": false,
+                                "block_prefixes": [
+                                    "form",
+                                    "choice",
+                                    "_f_dt_parts_date_year"
+                                ],
+                                "unique_block_prefix": "_f_dt_parts_date_year",
+                                "row_attr": [],
+                                "translation_domain": null,
+                                "label_translation_parameters": [],
+                                "attr_translation_parameters": [],
+                                "priority": 0,
+                                "errors": {
+                                    "errors": []
+                                },
+                                "valid": true,
+                                "data": "2025",
+                                "required": true,
+                                "label_attr": [],
+                                "help": null,
+                                "help_attr": [],
+                                "help_html": false,
+                                "help_translation_parameters": [],
+                                "compound": false,
+                                "method": "POST",
+                                "action": "",
+                                "submitted": false,
+                                "multiple": false,
+                                "expanded": false,
+                                "preferred_choices": [],
+                                "choices": [
+                                    {
+                                        "value": "2020",
+                                        "label": "2020",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "2021",
+                                        "label": "2021",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "2022",
+                                        "label": "2022",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "2023",
+                                        "label": "2023",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "2024",
+                                        "label": "2024",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "2025",
+                                        "label": "2025",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "2026",
+                                        "label": "2026",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "2027",
+                                        "label": "2027",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "2028",
+                                        "label": "2028",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "2029",
+                                        "label": "2029",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "2030",
+                                        "label": "2030",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    }
+                                ],
+                                "separator": "-------------------",
+                                "separator_html": false,
+                                "placeholder": null,
+                                "placeholder_attr": [],
+                                "choice_translation_domain": false,
+                                "choice_translation_parameters": [],
+                                "is_selected": [],
+                                "placeholder_in_choices": false,
+                                "duplicate_preferred_choices": true
+                            },
+                            "children": []
+                        },
+                        "month": {
+                            "vars": {
+                                "value": "1",
+                                "attr": [],
+                                "id": "f_dt_parts_date_month",
+                                "form_id": null,
+                                "name": "month",
+                                "full_name": "f[dt_parts][date][month]",
+                                "disabled": false,
+                                "label": "Month",
+                                "label_format": null,
+                                "label_html": false,
+                                "multipart": false,
+                                "block_prefixes": [
+                                    "form",
+                                    "choice",
+                                    "_f_dt_parts_date_month"
+                                ],
+                                "unique_block_prefix": "_f_dt_parts_date_month",
+                                "row_attr": [],
+                                "translation_domain": null,
+                                "label_translation_parameters": [],
+                                "attr_translation_parameters": [],
+                                "priority": 0,
+                                "errors": {
+                                    "errors": []
+                                },
+                                "valid": true,
+                                "data": "1",
+                                "required": true,
+                                "label_attr": [],
+                                "help": null,
+                                "help_attr": [],
+                                "help_html": false,
+                                "help_translation_parameters": [],
+                                "compound": false,
+                                "method": "POST",
+                                "action": "",
+                                "submitted": false,
+                                "multiple": false,
+                                "expanded": false,
+                                "preferred_choices": [],
+                                "choices": [
+                                    {
+                                        "value": "1",
+                                        "label": "Jan",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "2",
+                                        "label": "Feb",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "3",
+                                        "label": "Mar",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "4",
+                                        "label": "Apr",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "5",
+                                        "label": "May",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "6",
+                                        "label": "Jun",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "7",
+                                        "label": "Jul",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "8",
+                                        "label": "Aug",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "9",
+                                        "label": "Sep",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "10",
+                                        "label": "Oct",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "11",
+                                        "label": "Nov",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "12",
+                                        "label": "Dec",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    }
+                                ],
+                                "separator": "-------------------",
+                                "separator_html": false,
+                                "placeholder": null,
+                                "placeholder_attr": [],
+                                "choice_translation_domain": false,
+                                "choice_translation_parameters": [],
+                                "is_selected": [],
+                                "placeholder_in_choices": false,
+                                "duplicate_preferred_choices": true
+                            },
+                            "children": []
+                        },
+                        "day": {
+                            "vars": {
+                                "value": "1",
+                                "attr": [],
+                                "id": "f_dt_parts_date_day",
+                                "form_id": null,
+                                "name": "day",
+                                "full_name": "f[dt_parts][date][day]",
+                                "disabled": false,
+                                "label": "Day",
+                                "label_format": null,
+                                "label_html": false,
+                                "multipart": false,
+                                "block_prefixes": [
+                                    "form",
+                                    "choice",
+                                    "_f_dt_parts_date_day"
+                                ],
+                                "unique_block_prefix": "_f_dt_parts_date_day",
+                                "row_attr": [],
+                                "translation_domain": null,
+                                "label_translation_parameters": [],
+                                "attr_translation_parameters": [],
+                                "priority": 0,
+                                "errors": {
+                                    "errors": []
+                                },
+                                "valid": true,
+                                "data": "1",
+                                "required": true,
+                                "label_attr": [],
+                                "help": null,
+                                "help_attr": [],
+                                "help_html": false,
+                                "help_translation_parameters": [],
+                                "compound": false,
+                                "method": "POST",
+                                "action": "",
+                                "submitted": false,
+                                "multiple": false,
+                                "expanded": false,
+                                "preferred_choices": [],
+                                "choices": [
+                                    {
+                                        "value": "1",
+                                        "label": "1",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "2",
+                                        "label": "2",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "3",
+                                        "label": "3",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "4",
+                                        "label": "4",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "5",
+                                        "label": "5",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "6",
+                                        "label": "6",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "7",
+                                        "label": "7",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "8",
+                                        "label": "8",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "9",
+                                        "label": "9",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "10",
+                                        "label": "10",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "11",
+                                        "label": "11",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "12",
+                                        "label": "12",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "13",
+                                        "label": "13",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "14",
+                                        "label": "14",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "15",
+                                        "label": "15",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "16",
+                                        "label": "16",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "17",
+                                        "label": "17",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "18",
+                                        "label": "18",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "19",
+                                        "label": "19",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "20",
+                                        "label": "20",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "21",
+                                        "label": "21",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "22",
+                                        "label": "22",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "23",
+                                        "label": "23",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "24",
+                                        "label": "24",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "25",
+                                        "label": "25",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "26",
+                                        "label": "26",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "27",
+                                        "label": "27",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "28",
+                                        "label": "28",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "29",
+                                        "label": "29",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "30",
+                                        "label": "30",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    },
+                                    {
+                                        "value": "31",
+                                        "label": "31",
+                                        "attr": [],
+                                        "label_translation_parameters": []
+                                    }
+                                ],
+                                "separator": "-------------------",
+                                "separator_html": false,
+                                "placeholder": null,
+                                "placeholder_attr": [],
+                                "choice_translation_domain": false,
+                                "choice_translation_parameters": [],
+                                "is_selected": [],
+                                "placeholder_in_choices": false,
+                                "duplicate_preferred_choices": true
+                            },
+                            "children": []
+                        }
+                    }
+                },
+                "time": {
+                    "vars": {
+                        "value": "00:30",
+                        "attr": [],
+                        "id": "f_dt_parts_time",
+                        "form_id": null,
+                        "name": "time",
+                        "full_name": "f[dt_parts][time]",
+                        "disabled": false,
+                        "label": "Time",
+                        "label_format": null,
+                        "label_html": false,
+                        "multipart": false,
+                        "block_prefixes": [
+                            "form",
+                            "time",
+                            "_f_dt_parts_time"
+                        ],
+                        "unique_block_prefix": "_f_dt_parts_time",
+                        "row_attr": [],
+                        "translation_domain": null,
+                        "label_translation_parameters": [],
+                        "attr_translation_parameters": [],
+                        "priority": 0,
+                        "errors": {
+                            "errors": []
+                        },
+                        "valid": true,
+                        "data": "1970-01-01T00:30:00+01:00",
+                        "required": true,
+                        "label_attr": [],
+                        "help": null,
+                        "help_attr": [],
+                        "help_html": false,
+                        "help_translation_parameters": [],
+                        "compound": false,
+                        "method": "POST",
+                        "action": "",
+                        "submitted": false,
+                        "widget": "single_text",
+                        "with_minutes": true,
+                        "with_seconds": false,
+                        "type": "time"
+                    },
+                    "children": []
+                }
+            }
+        },
+        "pref": {
+            "vars": {
+                "value": "",
+                "attr": [],
+                "id": "f_pref",
+                "form_id": null,
+                "name": "pref",
+                "full_name": "f[pref]",
+                "disabled": false,
+                "label": "Pref",
+                "label_format": null,
+                "label_html": false,
+                "multipart": false,
+                "block_prefixes": [
+                    "form",
+                    "choice",
+                    "_f_pref"
+                ],
+                "unique_block_prefix": "_f_pref",
+                "row_attr": [],
+                "translation_domain": null,
+                "label_translation_parameters": [],
+                "attr_translation_parameters": [],
+                "priority": 0,
+                "errors": {
+                    "errors": []
+                },
+                "valid": true,
+                "data": null,
+                "required": true,
+                "label_attr": [],
+                "help": null,
+                "help_attr": [],
+                "help_html": false,
+                "help_translation_parameters": [],
+                "compound": false,
+                "method": "POST",
+                "action": "",
+                "submitted": false,
+                "multiple": false,
+                "expanded": false,
+                "preferred_choices": [
+                    {
+                        "value": "b",
+                        "label": "B",
+                        "attr": [],
+                        "label_translation_parameters": []
+                    }
+                ],
+                "choices": [
+                    {
+                        "value": "a",
+                        "label": "A",
+                        "attr": [],
+                        "label_translation_parameters": []
+                    },
+                    {
+                        "value": "b",
+                        "label": "B",
+                        "attr": [],
+                        "label_translation_parameters": []
+                    },
+                    {
+                        "value": "c",
+                        "label": "C",
+                        "attr": [],
+                        "label_translation_parameters": []
+                    }
+                ],
+                "separator": "-------------------",
+                "separator_html": false,
+                "placeholder": null,
+                "placeholder_attr": [],
+                "choice_translation_domain": null,
+                "choice_translation_parameters": [],
+                "is_selected": [],
+                "placeholder_in_choices": false,
+                "duplicate_preferred_choices": true
+            },
+            "children": []
+        },
+        "pref_multi": {
+            "vars": {
+                "value": [
+                    "c"
+                ],
+                "attr": [],
+                "id": "f_pref_multi",
+                "form_id": null,
+                "name": "pref_multi",
+                "full_name": "f[pref_multi][]",
+                "disabled": false,
+                "label": "Pref multi",
+                "label_format": null,
+                "label_html": false,
+                "multipart": false,
+                "block_prefixes": [
+                    "form",
+                    "choice",
+                    "_f_pref_multi"
+                ],
+                "unique_block_prefix": "_f_pref_multi",
+                "row_attr": [],
+                "translation_domain": null,
+                "label_translation_parameters": [],
+                "attr_translation_parameters": [],
+                "priority": 0,
+                "errors": {
+                    "errors": []
+                },
+                "valid": true,
+                "data": [
+                    "c"
+                ],
+                "required": true,
+                "label_attr": [],
+                "help": null,
+                "help_attr": [],
+                "help_html": false,
+                "help_translation_parameters": [],
+                "compound": false,
+                "method": "POST",
+                "action": "",
+                "submitted": false,
+                "multiple": true,
+                "expanded": false,
+                "preferred_choices": [
+                    {
+                        "value": "b",
+                        "label": "B",
+                        "attr": [],
+                        "label_translation_parameters": []
+                    }
+                ],
+                "choices": [
+                    {
+                        "value": "a",
+                        "label": "A",
+                        "attr": [],
+                        "label_translation_parameters": []
+                    },
+                    {
+                        "value": "b",
+                        "label": "B",
+                        "attr": [],
+                        "label_translation_parameters": []
+                    },
+                    {
+                        "value": "c",
+                        "label": "C",
+                        "attr": [],
+                        "label_translation_parameters": []
+                    }
+                ],
+                "separator": "-------------------",
+                "separator_html": false,
+                "placeholder": null,
+                "placeholder_attr": [],
+                "choice_translation_domain": null,
+                "choice_translation_parameters": [],
+                "is_selected": [],
+                "placeholder_in_choices": false,
+                "duplicate_preferred_choices": true
+            },
+            "children": []
+        },
+        "pref_group": {
+            "vars": {
+                "value": "y",
+                "attr": [],
+                "id": "f_pref_group",
+                "form_id": null,
+                "name": "pref_group",
+                "full_name": "f[pref_group]",
+                "disabled": false,
+                "label": "Pref group",
+                "label_format": null,
+                "label_html": false,
+                "multipart": false,
+                "block_prefixes": [
+                    "form",
+                    "choice",
+                    "_f_pref_group"
+                ],
+                "unique_block_prefix": "_f_pref_group",
+                "row_attr": [],
+                "translation_domain": null,
+                "label_translation_parameters": [],
+                "attr_translation_parameters": [],
+                "priority": 0,
+                "errors": {
+                    "errors": []
+                },
+                "valid": true,
+                "data": "y",
+                "required": true,
+                "label_attr": [],
+                "help": null,
+                "help_attr": [],
+                "help_html": false,
+                "help_translation_parameters": [],
+                "compound": false,
+                "method": "POST",
+                "action": "",
+                "submitted": false,
+                "multiple": false,
+                "expanded": false,
+                "preferred_choices": [
+                    {
+                        "label": "G",
+                        "choices": [
+                            {
+                                "value": "y",
+                                "label": "Y",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            }
+                        ]
+                    }
+                ],
+                "choices": [
+                    {
+                        "label": "G",
+                        "choices": [
+                            {
+                                "value": "x",
+                                "label": "X",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            },
+                            {
+                                "value": "y",
+                                "label": "Y",
+                                "attr": [],
+                                "label_translation_parameters": []
+                            }
+                        ]
+                    },
+                    {
+                        "value": "z",
+                        "label": "Z",
+                        "attr": [],
+                        "label_translation_parameters": []
+                    }
+                ],
+                "separator": "-------------------",
+                "separator_html": true,
+                "placeholder": null,
+                "placeholder_attr": [],
+                "choice_translation_domain": null,
+                "choice_translation_parameters": [],
+                "is_selected": [],
+                "placeholder_in_choices": false,
+                "duplicate_preferred_choices": true
+            },
+            "children": []
+        }
+    }
+}
