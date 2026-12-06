@@ -13,6 +13,9 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
  * resolved from the block prefixes (vars.vue_component).
  *
  * A form type may set the var in its buildView too, eg. a form with its own layout component.
+ *
+ * The vue_data option: serialize the data and value of the form (vars.vue_data) when it is compound, eg. for a custom
+ * component that reads its data (see FormViewHandler).
  */
 class VueComponentExtension extends AbstractTypeExtension
 {
@@ -21,6 +24,8 @@ class VueComponentExtension extends AbstractTypeExtension
         $resolver
             ->setDefault('vue_component', null)
             ->setAllowedTypes('vue_component', ['null', 'string'])
+            ->setDefault('vue_data', false)
+            ->setAllowedTypes('vue_data', 'bool')
         ;
     }
 
@@ -28,6 +33,10 @@ class VueComponentExtension extends AbstractTypeExtension
     {
         if ($options['vue_component'] !== null) {
             $view->vars['vue_component'] = $options['vue_component'];
+        }
+
+        if ($options['vue_data']) {
+            $view->vars['vue_data'] = true;
         }
     }
 

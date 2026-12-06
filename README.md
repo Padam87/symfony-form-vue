@@ -231,6 +231,8 @@ padam87_symfony_form_vue:
     excluded_vars: [form, cache_key]
     # choices as lists, keyed objects are reordered by javascript (integer keys first)
     choices_as_list: true
+    # the data and value of compound forms with children (the whole data, eg. an entity graph)
+    compound_data: false
     # resolve the labels of the fields without a label: their label_format or humanized name (the form theme does it in twig)
     resolve_labels: true
     translation_extractor:
@@ -244,6 +246,18 @@ padam87_symfony_form_vue:
 
 `FormView` is serialized as `{vars, children}`, a choice as `{value, label, attr, label_translation_parameters}`, a
 choice group as `{label, choices}`, the errors of a field as `{errors: [messages]}` (its own errors).
+
+The `data` and `value` vars of compound forms with children (the root form, embedded forms, collections) are not
+serialized: they hold the whole data (eg. the entity and everything it references), a big payload that may expose
+fields that are not in the form. The components build the model from the children. Choices, date times, forms with a
+`vue_component` and forms with the `vue_data` option keep them; `compound_data: true` serializes them everywhere.
+
+```php
+// a custom component reads the invoice from form.vars.data
+$this->createForm(InvoiceType::class, $invoice, ['vue_data' => true]);
+// the prototype of a collection (prototype.vars.data)
+$builder->add('items', CollectionType::class, ['entry_type' => ItemType::class, 'entry_options' => ['vue_data' => true]]);
+```
 
 ### Form type extensions
 
@@ -262,7 +276,7 @@ $builder->add('lines', CollectionType::class, [
     'batch_edit' => true,
 ]);
 ```
-- **FormType**: `vue_component` option, see [Custom components](#custom-components)
+- **FormType**: `vue_component` option, see [Custom components](#custom-components); `vue_data` option, see [Serializer](#serializer)
 - **FormType, ButtonType**: the label of a field without a label is resolved like `form_label_content` in Twig: its
   `label_format` (`%name%`, `%id%`), or its humanized name
 

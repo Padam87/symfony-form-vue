@@ -23,7 +23,8 @@ class Padam87SymfonyFormVueExtension extends Extension
 
         $container->getDefinition('padam87_symfony_form_vue.serializer.form_view_handler')
             ->setArgument('$excludedVars', $config['excluded_vars'])
-            ->setArgument('$choicesAsList', $config['choices_as_list']);
+            ->setArgument('$choicesAsList', $config['choices_as_list'])
+            ->setArgument('$compoundData', $config['compound_data']);
 
         if ($config['translation_extractor']['enabled']) {
             if (!interface_exists(ExtractorInterface::class)) {

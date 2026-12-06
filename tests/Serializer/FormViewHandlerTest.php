@@ -9,15 +9,17 @@ use Padam87\SymfonyFormVueBundle\Serializer\FormViewHandler;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\CollectionType;
+use Symfony\Component\Form\Extension\Core\Type\DateTimeType;
 use Symfony\Component\Form\Extension\Core\Type\FormType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\Forms;
+use Symfony\Component\Form\FormView;
 
 class FormViewHandlerTest extends TestCase
 {
-    private function serialize(FormInterface $form, FormViewHandler $handler = new FormViewHandler()): array
+    private function serialize(FormInterface|FormView $form, FormViewHandler $handler = new FormViewHandler()): array
     {
         $serializer = SerializerBuilder::create()
             ->addDefaultHandlers()
@@ -26,7 +28,7 @@ class FormViewHandlerTest extends TestCase
             })
             ->build();
 
-        return $serializer->toArray($form->createView(), SerializationContext::create()->setSerializeNull(true));
+        return $serializer->toArray($form instanceof FormView ? $form : $form->createView(), SerializationContext::create()->setSerializeNull(true));
     }
 
     private function form(): FormInterface
@@ -89,5 +91,59 @@ class FormViewHandlerTest extends TestCase
         $this->assertSame(['errors' => ['Global']], $data['vars']['errors']);
         $this->assertSame(['errors' => ['Too short']], $data['children']['name']['vars']['errors']);
         $this->assertSame(['errors' => []], $data['children']['kind']['vars']['errors']);
+    }
+
+    private function compoundForm(): FormInterface
+    {
+        $data = ['name' => 'Bob', 'secret' => 'hidden', 'tags' => ['a'], 'kinds' => ['x'], 'at' => new \DateTime('2026-01-02 03:04:05')];
+
+        return Forms::createFormFactory()->createNamedBuilder('form', FormType::class, $data)
+            ->add('name', TextType::class)
+            ->add('tags', CollectionType::class, ['entry_type' => TextType::class])
+            ->add('kinds', ChoiceType::class, ['choices' => ['x' => 'x', 'y' => 'y'], 'multiple' => true, 'expanded' => true])
+            ->add('at', DateTimeType::class, ['input' => 'datetime'])
+            ->getForm();
+    }
+
+    public function testCompoundDataIsNotSerialized(): void
+    {
+        $data = $this->serialize($this->compoundForm());
+
+        // the root form and the collection: the model is built from the children
+        $this->assertArrayNotHasKey('data', $data['vars']);
+        $this->assertArrayNotHasKey('value', $data['vars']);
+        $this->assertArrayNotHasKey('data', $data['children']['tags']['vars']);
+        $this->assertArrayNotHasKey('value', $data['children']['tags']['vars']);
+
+        // fields, expanded choices and date times keep them
+        $this->assertSame('Bob', $data['children']['name']['vars']['value']);
+        $this->assertSame('a', $data['children']['tags']['children'][0]['vars']['data']);
+        $this->assertSame(['x'], $data['children']['kinds']['vars']['value']);
+        $this->assertArrayHasKey('data', $data['children']['at']['vars']);
+        $this->assertArrayHasKey('value', $data['children']['at']['vars']);
+    }
+
+    public function testCompoundDataOfEmptyAndCustomForms(): void
+    {
+        $empty = Forms::createFormFactory()->createNamed('tags', CollectionType::class, []);
+        $this->assertSame([], $this->serialize($empty)['vars']['data']);
+
+        $view = $this->compoundForm()->createView();
+        $view->vars['vue_component'] = 'MyWidget';
+        $this->assertArrayHasKey('data', $this->serialize($view)['vars']);
+
+        $view = $this->compoundForm()->createView();
+        $view['tags']->vars['vue_data'] = true;
+        $data = $this->serialize($view);
+        $this->assertSame(['a'], $data['children']['tags']['vars']['data']);
+        $this->assertArrayNotHasKey('vue_data', $data['children']['tags']['vars']);
+        $this->assertArrayNotHasKey('data', $data['vars']);
+    }
+
+    public function testCompoundData(): void
+    {
+        $data = $this->serialize($this->compoundForm(), new FormViewHandler(compoundData: true));
+
+        $this->assertSame('hidden', $data['vars']['data']['secret']);
     }
 }
