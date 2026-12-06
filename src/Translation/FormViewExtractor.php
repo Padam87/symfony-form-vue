@@ -2,6 +2,8 @@
 
 namespace Padam87\SymfonyFormVueBundle\Translation;
 
+use Psr\Log\LoggerInterface;
+use Psr\Log\NullLogger;
 use Symfony\Component\Form\ChoiceList\View\ChoiceGroupView;
 use Symfony\Component\Form\ChoiceList\View\ChoiceView;
 use Symfony\Component\Form\FormFactoryInterface;
@@ -9,19 +11,23 @@ use Symfony\Component\Form\FormTypeInterface;
 use Symfony\Component\Form\FormView;
 use Symfony\Component\Translation\Extractor\ExtractorInterface;
 use Symfony\Component\Translation\MessageCatalogue;
+use Symfony\Component\Translation\TranslatableMessage;
 
 /**
  * Extracts the labels, helps, placeholders and choice labels of the form types (translation:extract):
  * the forms rendered by Vue are not in the twig templates.
  *
  * Every form type (form.type tagged service) is created with the default options, types that can not be created
- * (eg. required options) are skipped.
+ * (eg. required options) are skipped: they are logged (notice, shown by translation:extract -v), exclude them or
+ * extract their texts otherwise. Translatable texts (TranslatableMessage) are extracted in their own domains.
  */
 class FormViewExtractor implements ExtractorInterface
 {
     private bool $extracted = false;
 
     private string $prefix = '';
+
+    private readonly LoggerInterface $logger;
 
     /**
      * @param iterable<FormTypeInterface> $types
@@ -31,7 +37,9 @@ class FormViewExtractor implements ExtractorInterface
         private readonly iterable $types,
         private readonly FormFactoryInterface $factory,
         private readonly array $excludedTypes = [],
+        ?LoggerInterface $logger = null,
     ) {
+        $this->logger = $logger ?? new NullLogger();
     }
 
     public function extract(string|iterable $resource, MessageCatalogue $catalogue): void
@@ -64,13 +72,22 @@ class FormViewExtractor implements ExtractorInterface
 
     private function createView(FormTypeInterface $type): ?FormView
     {
+        $error = null;
+
         // without the csrf extension (csrf disabled) the option does not exist
         foreach ([['csrf_protection' => false], []] as $options) {
             try {
                 return $this->factory->create($type::class, null, $options)->createView();
-            } catch (\Throwable) {
+            } catch (\Throwable $e) {
+                // the error without the csrf option is about the option, the first one is the reason
+                $error ??= $e;
             }
         }
+
+        $this->logger->notice('The texts of the form type "{type}" are not extracted, it can not be created with the default options: {error}', [
+            'type' => $type::class,
+            'error' => $error?->getMessage(),
+        ]);
 
         return null;
     }
@@ -93,6 +110,10 @@ class FormViewExtractor implements ExtractorInterface
             }
 
             $domain = $vars['translation_domain'] ?? $parentDomain;
+
+            foreach ([$vars['label'] ?? null, $vars['help'] ?? null, $vars['attr']['placeholder'] ?? null, $vars['placeholder'] ?? null] as $text) {
+                yield from $this->translatable($text);
+            }
 
             if ($domain !== false) {
                 foreach ([$vars['help'] ?? null, $vars['attr']['placeholder'] ?? null, \is_string($vars['placeholder'] ?? null) ? $vars['placeholder'] : null] as $text) {
@@ -136,7 +157,21 @@ class FormViewExtractor implements ExtractorInterface
                 yield from $this->extractChoices($choice->choices, $domain);
             } elseif ($choice instanceof ChoiceView && \is_string($choice->label) && $choice->label !== '') {
                 yield [$choice->label, $choice->label, $domain];
+            } elseif ($choice instanceof ChoiceView) {
+                yield from $this->translatable($choice->label);
             }
+        }
+    }
+
+    /**
+     * A TranslatableMessage, in its own domain (other translatables, eg. enums, are not messages).
+     *
+     * @return iterable<array{string, string, string}>
+     */
+    private function translatable(mixed $text): iterable
+    {
+        if ($text instanceof TranslatableMessage && $text->getMessage() !== '') {
+            yield [$text->getMessage(), $text->getMessage(), $text->getDomain() ?? 'messages'];
         }
     }
 

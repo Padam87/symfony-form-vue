@@ -64,6 +64,7 @@ class Padam87SymfonyFormVueExtensionTest extends TestCase
         $extractor = $container->getDefinition('padam87_symfony_form_vue.translation.form_view_extractor');
         $this->assertTrue($extractor->hasTag('translation.extractor'));
         $this->assertSame(['App\Form\FooType'], $extractor->getArgument(2));
+        $this->assertSame('logger', (string) $extractor->getArgument(3));
     }
 
     public function testJmsResponder(): void

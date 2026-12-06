@@ -360,8 +360,9 @@ $builder->add('lines', CollectionType::class, [
 
 The forms rendered by Vue are not in the Twig templates, `translation:extract` does not find their labels. With
 `translation_extractor.enabled` every form type (`form.type` services) is created with the default options and its
-labels, helps, placeholders and choices are extracted, in their translation domains. Types that can not be created
-(eg. required options) are skipped.
+labels, helps, placeholders and choices are extracted, in their translation domains (a `TranslatableMessage` in its own
+domain). Types that can not be created (eg. required options) are skipped and logged (`translation:extract -v` shows
+them): exclude them (`excluded_types`), or extract their texts otherwise. Not needed with `server_side_translation: true`.
 
 ## Tests
 

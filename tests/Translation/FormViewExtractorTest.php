@@ -13,13 +13,23 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\Forms;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Translation\MessageCatalogue;
+use Symfony\Component\Translation\TranslatableMessage;
+use Psr\Log\AbstractLogger;
 
 class FormViewExtractorTest extends TestCase
 {
     public function testExtract(): void
     {
         $catalogue = new MessageCatalogue('en');
-        $extractor = new FormViewExtractor([new ExtractedType(), new RequiredOptionType(), new ExcludedType()], Forms::createFormFactory(), [ExcludedType::class]);
+        $logger = new class extends AbstractLogger {
+            public array $logs = [];
+
+            public function log($level, \Stringable|string $message, array $context = []): void
+            {
+                $this->logs[] = [$level, $context['type'] ?? null];
+            }
+        };
+        $extractor = new FormViewExtractor([new ExtractedType(), new RequiredOptionType(), new ExcludedType()], Forms::createFormFactory(), [ExcludedType::class], $logger);
 
         $extractor->extract('src', $catalogue);
         // once, the forms are not in the resources
@@ -42,9 +52,16 @@ class FormViewExtractorTest extends TestCase
                     'f.address' => 'address',
                     'f.innerField' => 'innerField',
                 ],
+                'notes' => [
+                    'label.note' => 'label.note',
+                    'choice.translatable' => 'choice.translatable',
+                ],
             ],
             $catalogue->all()
         );
+
+        // the skipped type is logged
+        $this->assertSame([['notice', RequiredOptionType::class]], $logger->logs);
     }
 }
 
@@ -57,6 +74,8 @@ class ExtractedType extends AbstractType
             ->add('kind', ChoiceType::class, ['label' => 'label.kind', 'choices' => ['group' => ['choice.x' => 1], 'choice.z' => 2], 'placeholder' => 'choose'])
             ->add('raw', ChoiceType::class, ['label' => false, 'choices' => ['untranslated' => 1], 'choice_translation_domain' => false, 'expanded' => true])
             ->add('address', FormType::class, ['label_format' => 'f.%name%', 'translation_domain' => 'admin'])
+            ->add('note', TextType::class, ['label' => new TranslatableMessage('label.note', [], 'notes')])
+            ->add('pick', ChoiceType::class, ['label' => false, 'choices' => [1], 'choice_label' => fn () => new TranslatableMessage('choice.translatable', [], 'notes')])
             ->add('save', SubmitType::class, ['label' => 'btn.save']);
 
         $builder->get('address')->add('innerField', TextType::class);

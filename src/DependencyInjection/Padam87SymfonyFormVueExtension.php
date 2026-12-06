@@ -6,6 +6,7 @@ use Padam87\SymfonyFormVueBundle\Translation\FormViewExtractor;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\Argument\TaggedIteratorArgument;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Exception\LogicException;
 use Symfony\Component\DependencyInjection\Loader\PhpFileLoader;
@@ -47,7 +48,9 @@ class Padam87SymfonyFormVueExtension extends Extension
                     new TaggedIteratorArgument('form.type'),
                     new Reference('form.factory'),
                     $config['translation_extractor']['excluded_types'],
+                    new Reference('logger', ContainerInterface::NULL_ON_INVALID_REFERENCE),
                 ])
+                ->addTag('monolog.logger', ['channel' => 'translation'])
                 ->addTag('translation.extractor', ['alias' => 'symfony_form_vue']);
         }
 
