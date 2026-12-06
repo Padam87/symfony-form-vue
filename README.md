@@ -155,7 +155,7 @@ The rendered fields are tracked by the `renderedStore` (pinia):
 | `SymfonyLabel`, `SymfonyHelp`, `SymfonyErrors` | `form_label`, `form_help`, `form_errors` | |
 | `SymfonyButton` | button, submit, reset | `button` |
 | `SymfonyChoice` | native select (groups as optgroups) or checkboxes / radios when expanded | `choice` |
-| `SymfonyCollection` | a table of the entries, add / remove | `collection` |
+| `SymfonyCollection` | a table of the entries: add, remove, clone, batch edit | `collection` |
 | `SymfonyDateTime` | date + time inputs, or a `datetime-local` input | `datetime` |
 | `SymfonyDate`, `SymfonyTime` | `date` / `time` input (single_text widget) | `date`, `time` |
 | `SymfonyRadio`, `SymfonyCheckbox`, `SymfonyTextarea` | | `radio`, `checkbox`, `textarea` |
@@ -175,7 +175,9 @@ The markup is the one of Symfony's `bootstrap_5_layout.html.twig`:
 - methods other than GET and POST are sent as POST with a `_method` field
 
 The collection is not in the theme (Twig renders its entries as rows with a `data-prototype`): it is a `table` of the
-entries, with remove buttons and an add button below.
+entries, with clone / remove buttons and an add button below. With `batch_edit` the first row of the table is the batch
+row, the button under each of its fields copies the value to every entry. The component keeps the entries itself (the
+`form` prop is not changed), a new `form` (eg. the response of the submit) replaces them.
 
 ### Plugin options
 
@@ -184,7 +186,7 @@ app.use(SymfonyForm, {
     // translator of the labels, helps, placeholders, choices: (id, parameters, domain) => string
     trans: (id) => id,
     // icon classes of the collection buttons, bootstrap icons by default
-    icons: { add: 'bi bi-plus', remove: 'bi bi-dash' },
+    icons: { add: 'bi bi-plus', remove: 'bi bi-dash', clone: 'bi bi-copy', copyDown: 'bi bi-arrow-down-circle' },
     // (form) => component name or null, asked before the built-in resolution
     resolvers: [],
     // components registered instead of the built-in ones (by name), or extra ones
@@ -247,6 +249,19 @@ choice group as `{label, choices}`, the errors of a field as `{errors: [messages
 
 - **CollectionType**
   - `prototype_name` var
+  - `allow_clone` option (with `allow_add`): the entries can be cloned
+  - `batch_edit` option: the batch row (`vars.batch`), an entry of the entry type that is not required (its choices get
+    the empty option); its values are copied to the entries in the browser, it is not submitted as an entry
+
+```php
+$builder->add('lines', CollectionType::class, [
+    'entry_type' => LineType::class,
+    'allow_add' => true,
+    'allow_delete' => true,
+    'allow_clone' => true,
+    'batch_edit' => true,
+]);
+```
 - **FormType**: `vue_component` option, see [Custom components](#custom-components)
 - **FormType, ButtonType**: the label of a field without a label is resolved like `form_label_content` in Twig: its
   `label_format` (`%name%`, `%id%`), or its humanized name

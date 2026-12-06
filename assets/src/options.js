@@ -6,6 +6,8 @@ export const OPTIONS_KEY = Symbol('symfony_form_options');
 export const defaultIcons = {
     add: 'bi bi-plus',
     remove: 'bi bi-dash',
+    clone: 'bi bi-copy',
+    copyDown: 'bi bi-arrow-down-circle',
 };
 
 export function resolveOptions(options = {}) {
