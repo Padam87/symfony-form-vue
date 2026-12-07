@@ -13,6 +13,23 @@ use PHPUnit\Framework\TestCase;
  */
 final class VueFixturesTest extends TestCase
 {
+    private string $timezone;
+
+    /**
+     * The data of the time fields (eg. 1970-01-01T13:45:00+00:00) is in the default time zone: the fixtures are the
+     * same everywhere.
+     */
+    protected function setUp(): void
+    {
+        $this->timezone = date_default_timezone_get();
+        date_default_timezone_set('UTC');
+    }
+
+    protected function tearDown(): void
+    {
+        date_default_timezone_set($this->timezone);
+    }
+
     /**
      * @return array<string, array{string}>
      */
