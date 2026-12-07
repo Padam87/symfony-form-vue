@@ -1,5 +1,6 @@
 # Symfony Form Vue
 
+[![Packagist](https://img.shields.io/packagist/v/padam87/symfony-form-vue)](https://packagist.org/packages/padam87/symfony-form-vue)
 [![CI](https://github.com/Padam87/symfony-form-vue/actions/workflows/ci.yml/badge.svg)](https://github.com/Padam87/symfony-form-vue/actions/workflows/ci.yml)
 
 Render Symfony forms with Vue 3: the bundle serializes the form views to JSON, the Vue components render them like the
@@ -19,14 +20,8 @@ and both always come from the same version.
 
 ### Bundle
 
-```json
-// composer.json
-"repositories": [
-    { "type": "vcs", "url": "https://github.com/Padam87/symfony-form-vue.git" }
-],
-"require": {
-    "padam87/symfony-form-vue": "dev-main"
-}
+```bash
+composer require padam87/symfony-form-vue
 ```
 
 With Symfony Flex the recipe registers the bundle, creates `config/packages/padam87_symfony_form_vue.yaml` and (with
