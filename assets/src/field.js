@@ -1,4 +1,4 @@
-import {computed, inject, ref, watch} from 'vue';
+import {computed, inject, ref, toRaw, watch} from 'vue';
 import {createModel, hasFieldsModel, translate} from './utils.js';
 import {OPTIONS_KEY, resolveOptions} from './options.js';
 import {useRendered} from './rendered.js';
@@ -98,6 +98,27 @@ export function initialModel(form, modelValue) {
 }
 
 /**
+ * The two-way binding of a model (formMixin, useSymfonyField): replaced by the component it is emitted, replaced by the
+ * parent it is taken.
+ *
+ * An object model (a form, a collection, the parts of a date) is shared with the parent and its children change it in
+ * place, the parent sees the changes without an event: the watchers are shallow, a change of a field does not walk the
+ * models of the forms above it. A model the component created (the parent has none, eg. a partial model) is emitted at
+ * once, so the parent holds the object the children change. deep: emit the nested changes too (SymfonyForm).
+ */
+export function watchModel({ model, setModel, modelValue, emit, watch: watchFn = watch, deep = false }) {
+    watchFn(model, (value) => emit(value), { deep });
+    watchFn(modelValue, (value) => setModel(value));
+
+    const value = model();
+
+    // the reactive proxy of a plain model of the parent is the same model
+    if (toRaw(value) !== toRaw(modelValue()) && value !== null && typeof value === 'object') {
+        emit(value);
+    }
+}
+
+/**
  * The attr of the field, the placeholder and the title translated (like the attributes block).
  */
 export function containerAttrOf(vars, trans) {
@@ -146,7 +167,8 @@ export function widgetAttrOf(vars, containerAttr) {
  *   const emit = defineEmits(symfonyFieldEmits);
  *   const { model, widgetAttr, trans } = useSymfonyField(props, emit);
  *
- * - model: a ref, two-way bound (v-model): changed by the component it is emitted, changed by the parent it is taken
+ * - model: a ref, two-way bound (v-model): replaced by the component it is emitted, replaced by the parent it is taken;
+ *   an object model is shared with the parent and changed in place (see watchModel)
  * - containerAttr, widgetAttr: computed attrs (see containerAttrOf, widgetAttrOf)
  * - trans(text, domain, parameters): the translator of the plugin, translatables included
  * - getComponent(form): the component of a form (vue_component, the resolvers, the block prefixes)
@@ -157,10 +179,14 @@ export function useSymfonyField(props, emit) {
     const options = inject(OPTIONS_KEY, null) ?? resolveOptions();
     const model = ref(initialModel(props.form, props.modelValue));
 
-    watch(model, (value) => emit('update:modelValue', value), { deep: true });
-    watch(() => props.modelValue, (value) => {
-        model.value = value;
-    }, { deep: true });
+    watchModel({
+        model: () => model.value,
+        setModel: (value) => {
+            model.value = value;
+        },
+        modelValue: () => props.modelValue,
+        emit: (value) => emit('update:modelValue', value),
+    });
 
     const trans = (text, domain, parameters = null) => translate(options.trans, text, domain, parameters);
     const containerAttr = computed(() => containerAttrOf(props.form.vars, trans));

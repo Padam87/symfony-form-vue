@@ -136,6 +136,12 @@ The form converts them (`view_timezone`, `input`), the browser does not. Every c
 data of the whole form, it can be posted as json (`$form->submit($request->toArray())`). The inputs carry their names too,
 the form can be posted as form data as well.
 
+The model of a form or a collection is one object, shared by the components: a field changes it in place, so the forms
+above it do not watch it deeply (a change does not walk the whole model at every level). `SymfonyForm` emits
+`update:modelValue` for every change, the components pass up only the models they replace. A custom component may
+change its object model in place or replace it, both reach the parent. A model the parent does not have (a partial
+model) is created by the component and emitted at once.
+
 ### Custom layouts
 
 Without a `fields` slot `SymfonyForm` renders a row of every field. With a `fields` slot the fields are rendered by the

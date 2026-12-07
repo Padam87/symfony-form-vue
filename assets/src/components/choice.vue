@@ -32,14 +32,6 @@ export default {
             model: this.normalize(this.modelValue ?? createModel(this.form)),
         }
     },
-    watch: {
-        modelValue: {
-            handler(value) {
-                this.model = this.normalize(value);
-            },
-            deep: true,
-        },
-    },
     computed: {
         // the value of the select: the empty option for no value
         selected: {

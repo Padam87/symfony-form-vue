@@ -1,5 +1,5 @@
 import {translate} from "../utils.js";
-import {containerAttrOf, initialModel, resolveComponent, symfonyFieldEmits, symfonyFieldProps, widgetAttrOf} from "../field.js";
+import {containerAttrOf, initialModel, resolveComponent, symfonyFieldEmits, symfonyFieldProps, watchModel, widgetAttrOf} from "../field.js";
 import {injectOptions} from "../options.js";
 
 // the component resolution (see field.js)
@@ -9,7 +9,11 @@ export {INPUT_PREFIXES, resolveComponent} from "../field.js";
  * The props, the model and the component resolution of the form components (Options API; useSymfonyField is the same
  * for the Composition API, see field.js).
  *
- * The model is two-way bound (v-model): changed by the component it is emitted, changed by the parent it is taken.
+ * The model is two-way bound (v-model): replaced by the component it is emitted, replaced by the parent it is taken.
+ * The model of a form (an object) is shared with the parent and changed in place by the children, so the watchers are
+ * not deep: a change of a field does not walk the models of the forms above it (see watchModel). SymfonyForm emits the
+ * nested changes too (deepModel), once per form. A component with a normalize(value) method takes the model of the
+ * parent normalized (eg. the array of a multiple choice).
  */
 export default {
     inject: injectOptions,
@@ -39,18 +43,16 @@ export default {
             return translate(this.symfonyForm.trans, text, domain, parameters);
         },
     },
-    watch: {
-        model: {
-            handler(value) {
-                this.$emit('update:modelValue', value);
+    created() {
+        watchModel({
+            model: () => this.model,
+            setModel: (value) => {
+                this.model = typeof this.normalize === 'function' ? this.normalize(value) : value;
             },
-            deep: true,
-        },
-        modelValue: {
-            handler(value) {
-                this.model = value;
-            },
-            deep: true,
-        },
+            modelValue: () => this.modelValue,
+            emit: (value) => this.$emit('update:modelValue', value),
+            watch: (source, callback, options) => this.$watch(source, callback, options),
+            deep: !!this.$options.deepModel,
+        });
     },
 }

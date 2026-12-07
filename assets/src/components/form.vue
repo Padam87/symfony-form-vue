@@ -26,6 +26,8 @@ import {RENDERED_KEY, createRenderedFields} from '../rendered.js';
 export default {
     name: "SymfonyForm",
     mixins: [formMixin],
+    // the changes of the fields are emitted too (eg. @update:model-value of the form, a model that is not reactive)
+    deepModel: true,
     inject: {
         // the rendered fields of an outer form
         parentRendered: { from: RENDERED_KEY, default: null },
