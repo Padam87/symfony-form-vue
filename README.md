@@ -29,6 +29,11 @@ and both always come from the same version.
 }
 ```
 
+With Symfony Flex the recipe registers the bundle, creates `config/packages/padam87_symfony_form_vue.yaml` and (with
+Webpack Encore or Vite, a `package.json`) adds the npm package and `vue` to the `package.json` of the app. Until the
+recipe is in [symfony/recipes-contrib](https://github.com/symfony/recipes-contrib) (it is in `recipe/`), Flex only
+registers the bundle and adds the npm package; without Flex register the bundle yourself:
+
 ```php
 // config/bundles.php
 Padam87\SymfonyFormVueBundle\Padam87SymfonyFormVueBundle::class => ['all' => true],
@@ -47,6 +52,8 @@ jms_serializer:
 ```
 
 ### Vue package
+
+Flex adds it to the `package.json` of the app (the `symfony-ux` keyword of the composer package), or add it yourself:
 
 ```json
 // package.json

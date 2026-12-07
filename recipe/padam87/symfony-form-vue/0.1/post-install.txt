@@ -1,0 +1,12 @@
+  * Answer the forms with the <info>FormResponder</info> (it serializes the form view to JSON),
+    render them with <info>SymfonyForm</info> of the npm package:
+
+    app.use(SymfonyFormVue, { trans: (id, parameters, domain) => ... });
+
+  * With Webpack Encore or Vite the npm package is added to your <info>package.json</info>
+    (<comment>file:vendor/padam87/symfony-form-vue/assets</comment>): run <comment>npm install</comment>.
+
+  * With the JMS Serializer serialize the nulls (<comment>serialize_null: true</comment>), the
+    components expect the null vars.
+
+  * Read the documentation at <comment>https://github.com/Padam87/symfony-form-vue</comment>

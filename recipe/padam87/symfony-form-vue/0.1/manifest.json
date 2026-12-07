@@ -1,0 +1,8 @@
+{
+    "bundles": {
+        "Padam87\\SymfonyFormVueBundle\\Padam87SymfonyFormVueBundle": ["all"]
+    },
+    "copy-from-recipe": {
+        "config/": "%CONFIG_DIR%/"
+    }
+}

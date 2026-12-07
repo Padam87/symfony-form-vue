@@ -1,0 +1,15 @@
+# The defaults, see https://github.com/Padam87/symfony-form-vue#bundle-configuration
+padam87_symfony_form_vue:
+    # the serializer of the FormResponder: auto (jms when JMSSerializerBundle is enabled), jms, symfony
+    # serializer: auto
+
+    # translate the labels, helps, placeholders and choices on the server (needs symfony/translation)
+    # server_side_translation: false
+
+    # the data and value of compound forms with children (the whole data, eg. an entity graph)
+    # compound_data: false
+
+    # extract the texts of the form types (translation:extract), needs symfony/translation
+    # translation_extractor:
+    #     enabled: false
+    #     excluded_types: []

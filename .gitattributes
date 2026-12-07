@@ -1,0 +1,13 @@
+# not in the dist archive of the composer package
+/.github export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/assets/tests export-ignore
+/assets/vitest.config.js export-ignore
+/compose.yaml export-ignore
+/docker export-ignore
+/phpstan.dist.neon export-ignore
+/phpunit.xml.dist export-ignore
+/recipe export-ignore
+/rector.php export-ignore
+/tests export-ignore
