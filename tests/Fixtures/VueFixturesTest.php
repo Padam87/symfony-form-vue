@@ -45,11 +45,21 @@ final class VueFixturesTest extends TestCase
     public function testUpToDate(string $name): void
     {
         $json = VueFixtures::serialize(VueFixtures::forms()[$name]);
+        $version = VueFixtures::symfonyVersion();
 
         if (getenv('UPDATE_VUE_FIXTURES')) {
             file_put_contents(VueFixtures::path($name), $json);
+            file_put_contents(VueFixtures::versionPath(), $version."\n");
         }
 
+        // the vars differ between the Symfony versions: compared with the version of the fixtures, a newer one updates them
+        $generatedWith = trim((string) file_get_contents(VueFixtures::versionPath()));
+
+        if (version_compare($version, $generatedWith, '<')) {
+            $this->markTestSkipped("The Vue fixtures are generated with Symfony {$generatedWith}, this is {$version}.");
+        }
+
+        $this->assertSame($generatedWith, $version, "The Vue fixtures are generated with Symfony {$generatedWith}, update them with {$version}: UPDATE_VUE_FIXTURES=1 vendor/bin/phpunit");
         $this->assertFileExists(VueFixtures::path($name));
         $this->assertSame($json, file_get_contents(VueFixtures::path($name)), "The Vue fixture {$name} is not up to date: UPDATE_VUE_FIXTURES=1 vendor/bin/phpunit");
     }

@@ -440,6 +440,10 @@ are not up to date. Regenerate them after changing the serialization:
 docker compose run --rm -e UPDATE_VUE_FIXTURES=1 php vendor/bin/phpunit tests/Fixtures
 ```
 
+The vars of the form views differ between Symfony versions (eg. `form_id`): the fixtures are generated with the latest
+Symfony (`symfony-version.txt`), PHPUnit compares them with that version only and asks to regenerate them on a newer
+one. `PHP_VERSION=8.4 docker compose build php` builds the PHP service on another PHP version.
+
 `assets/tests/fixtures/dates.submit.json` is the model of the dates form after the changes of the Vue test, PHPUnit
 submits it to the form (the view values are mapped back by Symfony).
 

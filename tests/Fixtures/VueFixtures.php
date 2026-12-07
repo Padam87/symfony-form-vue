@@ -28,11 +28,15 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\Forms;
+use Symfony\Component\HttpKernel\Kernel;
+use Symfony\Component\OptionsResolver\OptionsResolver;
 
 /**
  * The forms the tests of the Vue package render (assets/tests/fixtures/*.json), serialized by the bundle.
  *
- * VueFixturesTest fails when a fixture is not up to date: UPDATE_VUE_FIXTURES=1 vendor/bin/phpunit writes them.
+ * VueFixturesTest fails when a fixture is not up to date: UPDATE_VUE_FIXTURES=1 vendor/bin/phpunit writes them. The
+ * vars of the form views differ between the Symfony versions (eg. form_id), the fixtures are generated with the latest
+ * one (its version is in symfony-version.txt) and compared with that version only.
  */
 final class VueFixtures
 {
@@ -50,6 +54,19 @@ final class VueFixtures
     public static function path(string $name): string
     {
         return \dirname(__DIR__, 2).'/assets/tests/fixtures/'.$name.'.json';
+    }
+
+    /**
+     * The Symfony version (major.minor) the fixtures were generated with.
+     */
+    public static function versionPath(): string
+    {
+        return \dirname(__DIR__, 2).'/assets/tests/fixtures/symfony-version.txt';
+    }
+
+    public static function symfonyVersion(): string
+    {
+        return Kernel::MAJOR_VERSION.'.'.Kernel::MINOR_VERSION;
     }
 
     public static function serialize(FormInterface $form): string
@@ -133,8 +150,20 @@ final class VueFixtures
             ->add('dt_parts', DateTimeType::class, ['date_widget' => 'choice', 'time_widget' => 'single_text', 'years' => range(2020, 2030)] + $tz)
             ->add('pref', ChoiceType::class, ['choices' => ['A' => 'a', 'B' => 'b', 'C' => 'c'], 'preferred_choices' => ['b']])
             ->add('pref_multi', ChoiceType::class, ['choices' => ['A' => 'a', 'B' => 'b', 'C' => 'c'], 'preferred_choices' => ['b'], 'multiple' => true])
-            ->add('pref_group', ChoiceType::class, ['choices' => ['G' => ['X' => 'x', 'Y' => 'y'], 'Z' => 'z'], 'preferred_choices' => ['y'], 'separator_html' => true])
+            ->add('pref_group', ChoiceType::class, ['choices' => ['G' => ['X' => 'x', 'Y' => 'y'], 'Z' => 'z'], 'preferred_choices' => ['y']] + self::separatorHtml())
             ->getForm();
+    }
+
+    /**
+     * The separator_html option of the choices (Symfony 7.1+).
+     *
+     * @return array<string, bool>
+     */
+    private static function separatorHtml(): array
+    {
+        new ChoiceType()->configureOptions($resolver = new OptionsResolver());
+
+        return $resolver->isDefined('separator_html') ? ['separator_html' => true] : [];
     }
 }
 

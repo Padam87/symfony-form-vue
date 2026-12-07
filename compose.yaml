@@ -14,7 +14,11 @@ x-user: &user
 
 services:
     php:
-        build: docker/php
+        build:
+            context: docker/php
+            args:
+                # eg. PHP_VERSION=8.4 docker compose build php
+                PHP_VERSION: ${PHP_VERSION:-8.5}
         <<: *user
         working_dir: /app
         volumes:
