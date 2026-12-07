@@ -402,7 +402,9 @@ them): exclude them (`excluded_types`), or extract their texts otherwise. Not ne
 
 ## Tests
 
-The development environment is in `compose.yaml` (PHP 8.5 with composer, Node 22):
+The development environment is in `compose.yaml` (PHP 8.5 with composer, Node 22). The services run as your user
+(uid and gid 1000 by default), so `vendor/` and `node_modules/` belong to you; when your ids differ, set them in `.env`:
+`printf "UID=$(id -u)\nGID=$(id -g)\n" > .env`.
 
 ```bash
 docker compose run --rm php composer install

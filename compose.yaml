@@ -3,15 +3,26 @@
 #   docker compose run --rm php composer test
 #   docker compose run --rm node npm install
 #   docker compose run --rm node npm test
+#
+# The services run as your user, so vendor/ and node_modules/ are yours: UID and GID default to 1000, set them in .env
+# (or export them) when your ids differ, eg. printf "UID=$(id -u)\nGID=$(id -g)\n" > .env
+x-user: &user
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+        # the composer and npm caches of any user
+        HOME: /tmp
+
 services:
     php:
         build: docker/php
+        <<: *user
         working_dir: /app
         volumes:
             - .:/app
 
     node:
         image: node:22-alpine
+        <<: *user
         working_dir: /app/assets
         volumes:
             - .:/app
